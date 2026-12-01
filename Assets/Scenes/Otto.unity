@@ -1539,7 +1539,7 @@ PlayableDirector:
   m_Enabled: 1
   serializedVersion: 3
   m_PlayableAsset: {fileID: 11400000, guid: 7a1488e9ded4c6a48bc7bedeace1be87, type: 2}
-  m_InitialState: 1
+  m_InitialState: 0
   m_WrapMode: 2
   m_DirectorUpdateMode: 1
   m_InitialTime: 0
@@ -1563,7 +1563,7 @@ MonoBehaviour:
   player: {fileID: 1263499249}
   cutsceneCamera: {fileID: 1550805812}
   playerCamera: {fileID: 547341078}
-  duration: 10
+  director: {fileID: 1652966766}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

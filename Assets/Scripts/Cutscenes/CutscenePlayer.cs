@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Playables;
 
 public class CutscenePlayer : MonoBehaviour
 {
@@ -7,10 +8,9 @@ public class CutscenePlayer : MonoBehaviour
     [SerializeField] private PlayerMovement player;
     [SerializeField] private Camera cutsceneCamera;
     [SerializeField] private Camera playerCamera;
+    [SerializeField] private PlayableDirector director;
 
-    // ----- Timing -----
-    [SerializeField] private float duration = 10f;
-    private float timer;
+    // ----- State -----
     private bool isPlaying;
 
     void Start()
@@ -22,8 +22,7 @@ public class CutscenePlayer : MonoBehaviour
     {
         if (isPlaying)
         {
-            timer += Time.deltaTime;
-            if (timer > duration)
+            if (director.state != PlayState.Playing)
             {
                 EndCutscene();
             }
@@ -38,8 +37,8 @@ public class CutscenePlayer : MonoBehaviour
     {
         player.SetControlEnabled(false);
         cutsceneCamera.gameObject.SetActive(true);
+        director.Play();
         playerCamera.gameObject.SetActive(false);
-        timer = 0f;
         isPlaying = true;
     }
 
@@ -47,6 +46,7 @@ public class CutscenePlayer : MonoBehaviour
     {
         player.SetControlEnabled(true);
         cutsceneCamera.gameObject.SetActive(false);
+        director.Stop();
         playerCamera.gameObject.SetActive(true);
         isPlaying = false;
     }
