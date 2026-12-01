@@ -1773,6 +1773,7 @@ MonoBehaviour:
   cutsceneCamera: {fileID: 1550805812}
   playerCamera: {fileID: 547341078}
   director: {fileID: 1652966766}
+  fade: {fileID: 535297362}
 --- !u!1 &1966032503
 GameObject:
   m_ObjectHideFlags: 0

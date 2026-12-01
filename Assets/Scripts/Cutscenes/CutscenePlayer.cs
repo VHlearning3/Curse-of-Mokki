@@ -9,9 +9,11 @@ public class CutscenePlayer : MonoBehaviour
     [SerializeField] private Camera cutsceneCamera;
     [SerializeField] private Camera playerCamera;
     [SerializeField] private PlayableDirector director;
+    [SerializeField] private ScreenFade fade;
 
     // ----- State -----
     private bool isPlaying;
+    private bool isFadingOut;
 
     void Start()
     {
@@ -24,9 +26,16 @@ public class CutscenePlayer : MonoBehaviour
         {
             if (director.state != PlayState.Playing)
             {
-                EndCutscene();
+                StartFadeOut();
             }
             if (Keyboard.current.spaceKey.wasPressedThisFrame)
+            {
+                StartFadeOut();
+            }
+        }
+        if (isFadingOut)
+        {
+            if (fade.IsBlack)
             {
                 EndCutscene();
             }
@@ -42,12 +51,20 @@ public class CutscenePlayer : MonoBehaviour
         isPlaying = true;
     }
 
+    void StartFadeOut()
+    {
+        isPlaying = false;
+        isFadingOut = true;
+        fade.FadeToBlack();
+    }
+
     void EndCutscene()
     {
         player.SetControlEnabled(true);
         cutsceneCamera.gameObject.SetActive(false);
         director.Stop();
         playerCamera.gameObject.SetActive(true);
-        isPlaying = false;
+        isFadingOut = false;
+        fade.FadeToClear();
     }
 }
