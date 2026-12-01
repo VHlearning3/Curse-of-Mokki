@@ -104,7 +104,7 @@ public class DialogueManager : MonoBehaviour
     {
         if (data.BlockMovement && playerMovement != null)
         {
-            playerMovement.enabled = false;
+            playerMovement.SetControlEnabled(false); // stops walking and mouse look (PlayerCamera)
             movementBlocked = true;
         }
 
@@ -178,7 +178,7 @@ public class DialogueManager : MonoBehaviour
     {
         if (movementBlocked && playerMovement != null)
         {
-            playerMovement.enabled = true;
+            playerMovement.SetControlEnabled(true);
         }
         movementBlocked = false;
     }

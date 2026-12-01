@@ -131,6 +131,10 @@ PrefabInstance:
       propertyPath: path
       value: 
       objectReference: {fileID: 2144188775}
+    - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
+      propertyPath: alwaysKill
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5388772689037797178, guid: f035b764ffb454748a78a83e64987dda, type: 3}
       propertyPath: m_LocalPosition.x
       value: -60
@@ -920,6 +924,10 @@ PrefabInstance:
       propertyPath: friend
       value: 
       objectReference: {fileID: 1408411682}
+    - target: {fileID: 2807961968360824859, guid: 6a655261fca1cb94b8c9c28c3ee3593a, type: 3}
+      propertyPath: dialogue
+      value: 
+      objectReference: {fileID: 11400000, guid: 6f2f7c7647fc4db45be9a9b439d8e333, type: 2}
     - target: {fileID: 7286848632961557443, guid: 6a655261fca1cb94b8c9c28c3ee3593a, type: 3}
       propertyPath: m_Name
       value: FriendTalkZone
