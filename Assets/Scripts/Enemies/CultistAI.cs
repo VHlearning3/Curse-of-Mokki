@@ -6,9 +6,9 @@ using UnityEngine;
 /// kills at the death threshold, otherwise adds madness). Disappears if the hit doesn't kill.
 /// Put on the cultist root (with the Animator). Add EnemyMadnessAura for the aura.
 /// </summary>
-public class CultistAI : MonoBehaviour, IRespawnResettable
+public class CultistAI : MonoBehaviour, IRespawnResettable, INoiseListener
 {
-    public enum State { Patrol, Wait, Chase, Search, Attack, Gone }
+    public enum State { Patrol, Wait, Chase, Search, Attack, Gone, Investigate }
 
     [Tooltip("Leave empty to find the player automatically.")]
     [SerializeField] PlayerMadness playerMadness;
@@ -36,6 +36,10 @@ public class CultistAI : MonoBehaviour, IRespawnResettable
     [SerializeField, Range(1f, 360f)] float viewAngle = 120f;
     [Tooltip("Closer than this the cultist notices the player in any direction (m). Hidden players are never seen.")]
     [SerializeField, Min(0f)] float noticeDistance = 2.5f;
+    [Tooltip("GDD sneaking: while the player sneaks (Ctrl / C), View Distance and Notice Distance are multiplied by this (0.5 = seen from half as far). 1 = sneaking doesn't help.")]
+    [SerializeField, Range(0f, 1f)] float sneakDetectionMultiplier = 0.5f;
+    [Tooltip("GDD: sneaking doesn't help if the player is fully insane (madness 100).")]
+    [SerializeField] bool sneakUselessWhenInsane = true;
     [Tooltip("Height of the cultist's eyes above its feet (m).")]
     [SerializeField] float eyeHeight = 1.6f;
     [Tooltip("Layers that block the view (walls, terrain).")]
@@ -44,6 +48,18 @@ public class CultistAI : MonoBehaviour, IRespawnResettable
     [SerializeField, Min(0f)] float loseSightSeconds = 3f;
     [Tooltip("Seconds to look around at the last seen spot before going back to patrol.")]
     [SerializeField, Min(0f)] float searchSeconds = 3f;
+
+    [Header("Hearing (stone throwing)")]
+    [Tooltip("Goes to check noises made with EnemyNoise.Make (thrown stones). Seeing the player always wins over a noise.")]
+    [SerializeField] bool hearsNoises = true;
+    [Tooltip("Multiplies the range of every noise for this cultist (1 = normal, 0.5 = hears half as far).")]
+    [SerializeField, Min(0f)] float hearingMultiplier = 1f;
+    [Tooltip("Walking speed when going to check a noise (m/s).")]
+    [SerializeField, Min(0f)] float investigateSpeed = 2.2f;
+    [Tooltip("Walk animation speed when going to check a noise.")]
+    [SerializeField, Min(0f)] float investigateAnimSpeed = 1.4f;
+    [Tooltip("Seconds to look around at the noise before going back to patrol.")]
+    [SerializeField, Min(0f)] float investigateSeconds = 4f;
 
     [Header("Chase and hit")]
     [Tooltip("Speed while chasing (m/s).")]
@@ -73,6 +89,10 @@ public class CultistAI : MonoBehaviour, IRespawnResettable
     [SerializeField] string walkState = "Walk";
     [Tooltip("Optional. If the Animator has no such state, idle is used.")]
     [SerializeField] string attackState = "Attack";
+    [Tooltip("Optional (ANIM_Enemy_Run). Used while chasing if the Animator has this state; otherwise the walk animation at Chase Anim Speed.")]
+    [SerializeField] string runState = "Run";
+    [Tooltip("Run animation speed while chasing.")]
+    [SerializeField, Min(0f)] float runAnimSpeed = 1f;
     [Tooltip("Walk animation speed while patrolling.")]
     [SerializeField, Min(0f)] float walkAnimSpeed = 1f;
     [Tooltip("Walk animation speed while chasing (no run animation yet).")]
@@ -87,6 +107,8 @@ public class CultistAI : MonoBehaviour, IRespawnResettable
     public bool CanSeePlayer => canSeePlayer;
     public event Action OnSpottedPlayer;
     public event Action<bool> OnHitPlayer; // true = killed
+    /// <summary>Heard a noise and is going to check it (argument: noise position).</summary>
+    public event Action<Vector3> OnHeardNoise;
 
     PlayerMadness madness;
     PlayerMovement movement;
@@ -112,6 +134,29 @@ public class CultistAI : MonoBehaviour, IRespawnResettable
     }
 
     void OnDestroy() => SavePointSystem.Unregister(this);
+
+    void OnEnable() => EnemyNoise.Register(this);
+    void OnDisable() => EnemyNoise.Unregister(this);
+
+    // --- Hearing (INoiseListener) ---
+    public Vector3 ListenerPosition => transform.position;
+    public float HearingMultiplier => hearsNoises ? hearingMultiplier : 0f;
+
+    /// <summary>
+    /// A noise (thrown stone) at a position: walks there, looks around, then back to patrol.
+    /// Ignored while chasing / attacking / gone, or when hearing is off. Returns true if it reacts.
+    /// </summary>
+    public bool HearNoise(Vector3 position)
+    {
+        if (!hearsNoises || !isActiveAndEnabled) return false;
+        if (state == State.Chase || state == State.Attack || state == State.Gone) return false;
+        lastSeen = position;
+        state = State.Investigate;
+        timer = investigateSeconds;
+        searchArrived = false;
+        OnHeardNoise?.Invoke(position);
+        return true;
+    }
 
     /// <summary>Save point respawn: back to where it stood at scene start, visible again, patrolling.</summary>
     public void ResetForRespawn()
@@ -203,7 +248,7 @@ public class CultistAI : MonoBehaviour, IRespawnResettable
                     timer = attackWindup;
                     break;
                 }
-                bool reached = MoveTowards(lastSeen, chaseSpeed, chaseAnimSpeed, dt);
+                bool reached = MoveTowards(lastSeen, chaseSpeed, chaseAnimSpeed, dt, runState, runAnimSpeed);
                 if (lostTimer >= loseSightSeconds || (!canSeePlayer && reached)) EnterSearch();
                 break;
 
@@ -212,6 +257,26 @@ public class CultistAI : MonoBehaviour, IRespawnResettable
                 if (!searchArrived)
                 {
                     searchArrived = MoveTowards(lastSeen, walkSpeed, walkAnimSpeed, dt);
+                    break;
+                }
+                PlayAnim(idleState, 1f);
+                timer -= dt;
+                if (timer <= 0f)
+                {
+                    if (path != null && path.Count > 0)
+                    {
+                        pointIndex = path.Closest(transform.position);
+                        state = State.Patrol;
+                    }
+                    else EnterWait(float.PositiveInfinity);
+                }
+                break;
+
+            case State.Investigate:
+                if (canSeePlayer) { StartChase(); break; }
+                if (!searchArrived)
+                {
+                    searchArrived = MoveTowards(lastSeen, investigateSpeed, investigateAnimSpeed, dt);
                     break;
                 }
                 PlayAnim(idleState, 1f);
@@ -277,6 +342,17 @@ public class CultistAI : MonoBehaviour, IRespawnResettable
     /// <summary>The way the model looks (transform.forward corrected by Model Yaw Offset).</summary>
     Vector3 Facing => transform.rotation * Quaternion.Euler(0f, -modelYawOffset, 0f) * Vector3.forward;
 
+    /// <summary>1, or Sneak Detection Multiplier while the player sneaks (unless fully insane).</summary>
+    public float DetectionMultiplier
+    {
+        get
+        {
+            if (movement == null || !movement.IsCrouching) return 1f;
+            if (sneakUselessWhenInsane && madness != null && madness.IsFullyInsane) return 1f;
+            return sneakDetectionMultiplier;
+        }
+    }
+
     /// <summary>Can the cultist see the player right now?</summary>
     bool LookForPlayer()
     {
@@ -284,8 +360,9 @@ public class CultistAI : MonoBehaviour, IRespawnResettable
         Vector3 eye = transform.position + Vector3.up * eyeHeight;
         Vector3 toPlayer = playerEye.position - eye;
         float distance = toPlayer.magnitude;
-        if (distance > viewDistance || distance < 0.01f) return false;
-        if (distance > noticeDistance)
+        float detection = DetectionMultiplier;
+        if (distance > viewDistance * detection || distance < 0.01f) return false;
+        if (distance > noticeDistance * detection)
         {
             Vector3 flat = toPlayer;
             flat.y = 0f;
@@ -299,7 +376,10 @@ public class CultistAI : MonoBehaviour, IRespawnResettable
     }
 
     /// <summary>Walks towards a point. Returns true when it is reached.</summary>
-    bool MoveTowards(Vector3 target, float speed, float animSpeed, float dt)
+    bool MoveTowards(Vector3 target, float speed, float animSpeed, float dt) => MoveTowards(target, speed, animSpeed, dt, null, 1f);
+
+    /// <summary>Same, but plays the preferred animation (e.g. Run) if the Animator has it, else walk at animSpeed.</summary>
+    bool MoveTowards(Vector3 target, float speed, float animSpeed, float dt, string preferredState, float preferredSpeed)
     {
         Vector3 to = target - transform.position;
         to.y = 0f;
@@ -309,7 +389,7 @@ public class CultistAI : MonoBehaviour, IRespawnResettable
         Face(to, dt);
         transform.position += to / distance * Mathf.Min(speed * dt, distance);
         if (snapToGround) SnapToGround();
-        PlayAnim(walkState, animSpeed);
+        if (string.IsNullOrEmpty(preferredState) || !PlayAnim(preferredState, preferredSpeed)) PlayAnim(walkState, animSpeed);
         return false;
     }
 
