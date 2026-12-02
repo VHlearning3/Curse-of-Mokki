@@ -1883,6 +1883,37 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1 &1557686589
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1557686590}
+  m_Layer: 0
+  m_Name: EndPoint_Intro
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1557686590
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1557686589}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 9.07, y: 2.14, z: -8.295}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!1 &1652966764
 GameObject:
   m_ObjectHideFlags: 0
@@ -1953,6 +1984,7 @@ MonoBehaviour:
   playerCamera: {fileID: 547341078}
   director: {fileID: 1652966766}
   fade: {fileID: 535297362}
+  playerEndPoint: {fileID: 1557686590}
   playOnStart: 0
 --- !u!1 &1966032503
 GameObject:
@@ -2115,3 +2147,4 @@ SceneRoots:
   - {fileID: 904517725}
   - {fileID: 373652227}
   - {fileID: 2091441725}
+  - {fileID: 1557686590}

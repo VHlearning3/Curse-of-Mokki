@@ -10,6 +10,7 @@ public class CutscenePlayer : MonoBehaviour
     [SerializeField] private Camera playerCamera;
     [SerializeField] private PlayableDirector director;
     [SerializeField] private ScreenFade fade;
+    [SerializeField] private Transform playerEndPoint;
 
     // ----- Settings -----
     [SerializeField] private bool playOnStart = true;
@@ -66,11 +67,20 @@ public class CutscenePlayer : MonoBehaviour
 
     void EndCutscene()
     {
+        MovePlayerToEndPoint();
         player.SetControlEnabled(true);
         cutsceneCamera.gameObject.SetActive(false);
         director.Stop();
         playerCamera.gameObject.SetActive(true);
         isFadingOut = false;
         fade.FadeToClear();
+    }
+
+    void MovePlayerToEndPoint()
+    {
+        if (playerEndPoint != null)
+        {
+            SavePointSystem.Teleport(player.transform, playerEndPoint.position, playerEndPoint.rotation);
+        }
     }
 }
