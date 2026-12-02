@@ -11,13 +11,19 @@ public class CutscenePlayer : MonoBehaviour
     [SerializeField] private PlayableDirector director;
     [SerializeField] private ScreenFade fade;
 
+    // ----- Settings -----
+    [SerializeField] private bool playOnStart = true;
+
     // ----- State -----
     private bool isPlaying;
     private bool isFadingOut;
 
     void Start()
     {
-        StartCutscene();
+        if (playOnStart)
+        {
+            StartCutscene();
+        }
     }
 
     void Update()
@@ -42,7 +48,7 @@ public class CutscenePlayer : MonoBehaviour
         }
     }
 
-    void StartCutscene()
+    public void StartCutscene()
     {
         player.SetControlEnabled(false);
         cutsceneCamera.gameObject.SetActive(true);
