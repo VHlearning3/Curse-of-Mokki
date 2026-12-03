@@ -111,6 +111,7 @@ GameObject:
   - component: {fileID: 1716002374634964096}
   - component: {fileID: 1900799414686333524}
   - component: {fileID: 4132800386618836897}
+  - component: {fileID: 8499492939260013227}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -234,28 +235,19 @@ MonoBehaviour:
   sneakSpeed: 1.5
   sprintSpeed: 6
   gravity: -9.81
-  mouseSensitivity: 0.1
-  cameraTransform: {fileID: 8966375439513797763}
-  standHeight: 0.6
-  crouchHeight: 0.1
-  hideHeight: -0.2
-  cameraSmooth: 8
-  normalFov: 50
-  sprintFov: 60
-  bobAmount: 0.05
-  bobFrequency: 3
-  isHidden: 0
-  hidingSpotsNearby: 0
   standColliderHeight: 2
   crouchColliderHeight: 1.2
+  crouchSmooth: 8
   isCrouching: 0
+  freezeMovementWhileLooking: 1
+  isHidden: 0
+  hidingSpotsNearby: 0
+  hideDrainMultiplier: 0.3
   stepDistance: 2
   sneakStepVolume: 0.4
   stepPitchVariation: 0.12
   stepVolumeVariation: 0.25
   stepRhythmVariation: 0.15
-  lookAtSmooth: 4
-  freezeMovementWhileLooking: 1
 --- !u!114 &6925080526729482056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -459,6 +451,31 @@ MonoBehaviour:
   eyeSpreadAngle: 45
   currentWeight: 0
   timeLeft: 0
+--- !u!114 &8499492939260013227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 663991256813881241}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9956d8f2eaf14cc479679967abe68965, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MadnessAudio
+  madness: {fileID: 6925080526729482056}
+  whisperClip: {fileID: 8300000, guid: a4f7e1c50e4f5e140b999d45d087c1e4, type: 3}
+  whisperEnabled: 1
+  whisperStartPercent: 60
+  whisperMaxVolume: 0.7
+  heartbeatClip: {fileID: 8300000, guid: 0f842da6d83ac4e4cbd5d864df27145e, type: 3}
+  heartbeatEnabled: 1
+  heartbeatStartPercent: 80
+  heartbeatVolume: {x: 0.4, y: 1}
+  heartbeatSpeed: {x: 1, y: 1.4}
+  fadeSpeed: 1.5
+  whisperVolumeNow: 0
+  heartbeatVolumeNow: 0
 --- !u!1 &7847279782152688710
 GameObject:
   m_ObjectHideFlags: 0

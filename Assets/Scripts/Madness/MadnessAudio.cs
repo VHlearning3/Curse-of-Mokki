@@ -1,0 +1,121 @@
+using UnityEngine;
+
+/// <summary>
+/// Madness sounds (GDD SFX_Madness: "whispering… effect when madness is high"), on the player:
+/// - Whisper: loops, fades in from Whisper Start % and is loudest at 100 % madness.
+/// - Heartbeat (SFX_HeartBeat): loops in the danger zone, louder and faster as madness rises.
+/// Volumes follow the game's SFX volume; paused while a menu is open; silent after death.
+/// Needs PlayerMadness on the same object (or set it).
+/// </summary>
+public class MadnessAudio : MonoBehaviour
+{
+    [Tooltip("Leave empty to use PlayerMadness on this object.")]
+    [SerializeField] PlayerMadness madness;
+
+    [Header("Whisper (SFX_Madness)")]
+    [Tooltip("Empty = found by name 'SFX_Madness' in Assets/Audio/Resources.")]
+    [SerializeField] AudioClip whisperClip;
+    [SerializeField] bool whisperEnabled = true;
+    [Tooltip("Madness % where the whisper starts to be heard.")]
+    [SerializeField, Range(0f, 100f)] float whisperStartPercent = 60f;
+    [Tooltip("Volume at 100 % madness.")]
+    [SerializeField, Range(0f, 1f)] float whisperMaxVolume = 0.7f;
+
+    [Header("Heartbeat (SFX_HeartBeat)")]
+    [Tooltip("Empty = found by name 'SFX_HeartBeat' in Assets/Audio/Resources.")]
+    [SerializeField] AudioClip heartbeatClip;
+    [SerializeField] bool heartbeatEnabled = true;
+    [Tooltip("Madness % where the heartbeat starts (80 = the danger zone, where a hit kills).")]
+    [SerializeField, Range(0f, 100f)] float heartbeatStartPercent = 80f;
+    [Tooltip("Volume when the heartbeat starts and at 100 % madness.")]
+    [SerializeField] Vector2 heartbeatVolume = new Vector2(0.4f, 1f);
+    [Tooltip("Playback speed when the heartbeat starts and at 100 % madness (faster = quicker beats, slightly higher).")]
+    [SerializeField] Vector2 heartbeatSpeed = new Vector2(1f, 1.4f);
+
+    [Header("Fading")]
+    [Tooltip("How fast the volumes follow madness (per second). Lower = smoother.")]
+    [SerializeField, Min(0.1f)] float fadeSpeed = 1.5f;
+
+    [Header("Debug (live)")]
+    [SerializeField, Range(0f, 1f)] float whisperVolumeNow;
+    [SerializeField, Range(0f, 1f)] float heartbeatVolumeNow;
+
+    AudioSource whisperSource;
+    AudioSource heartbeatSource;
+    bool paused;
+
+    void Awake()
+    {
+        if (madness == null) madness = GetComponent<PlayerMadness>();
+        if (whisperClip == null) whisperClip = ClipLookup.Get("SFX_Madness");
+        if (heartbeatClip == null) heartbeatClip = ClipLookup.Get("SFX_HeartBeat");
+        whisperSource = MakeSource("MadnessWhisper", whisperClip);
+        heartbeatSource = MakeSource("MadnessHeartbeat", heartbeatClip);
+    }
+
+    AudioSource MakeSource(string name, AudioClip clip)
+    {
+        var source = gameObject.AddComponent<AudioSource>();
+        source.clip = clip;
+        source.loop = true;
+        source.playOnAwake = false;
+        source.spatialBlend = 0f; // 2D, "inside the head"
+        source.volume = 0f;
+        return source;
+    }
+
+    void OnDisable()
+    {
+        whisperVolumeNow = heartbeatVolumeNow = 0f;
+        if (whisperSource != null) whisperSource.Stop();
+        if (heartbeatSource != null) heartbeatSource.Stop();
+    }
+
+    void Update() => Tick(Time.unscaledDeltaTime);
+
+    /// <summary>One frame (separate from Update so tests can step time).</summary>
+    void Tick(float dt)
+    {
+        if (madness == null) return;
+
+        bool menu = MenuUtility.AnyMenuOpen;
+        if (menu != paused)
+        {
+            paused = menu;
+            if (paused) { whisperSource.Pause(); heartbeatSource.Pause(); }
+            else { whisperSource.UnPause(); heartbeatSource.UnPause(); }
+        }
+        if (paused) return;
+
+        float m = madness.Madness;          // 0 … 100
+        bool alive = !madness.IsDead;
+
+        float whisperTarget = whisperEnabled && alive ? Ramp(m, whisperStartPercent) * whisperMaxVolume : 0f;
+        float heartT = Ramp(m, heartbeatStartPercent);
+        bool heartOn = heartbeatEnabled && alive && m >= heartbeatStartPercent;
+        float heartTarget = heartOn ? Mathf.Lerp(heartbeatVolume.x, heartbeatVolume.y, heartT) : 0f;
+
+        whisperVolumeNow = Mathf.MoveTowards(whisperVolumeNow, whisperTarget, fadeSpeed * dt);
+        heartbeatVolumeNow = Mathf.MoveTowards(heartbeatVolumeNow, heartTarget, fadeSpeed * dt);
+
+        float sfx = GameSettings.EffectiveSfxVolume;
+        Apply(whisperSource, whisperVolumeNow * sfx);
+        Apply(heartbeatSource, heartbeatVolumeNow * sfx);
+        heartbeatSource.pitch = Mathf.Lerp(heartbeatSpeed.x, heartbeatSpeed.y, heartT);
+    }
+
+    /// <summary>0 at start%, 1 at 100 %.</summary>
+    static float Ramp(float madnessValue, float startPercent)
+    {
+        if (startPercent >= PlayerMadness.MaxMadness) return madnessValue >= PlayerMadness.MaxMadness ? 1f : 0f;
+        return Mathf.Clamp01((madnessValue - startPercent) / (PlayerMadness.MaxMadness - startPercent));
+    }
+
+    static void Apply(AudioSource source, float volume)
+    {
+        if (source == null || source.clip == null) return;
+        source.volume = volume;
+        if (volume > 0.001f) { if (!source.isPlaying) source.Play(); }
+        else if (source.isPlaying) source.Stop();
+    }
+}
