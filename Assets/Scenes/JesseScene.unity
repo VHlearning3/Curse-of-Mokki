@@ -2348,7 +2348,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 809.6
+  m_Intensity: 556
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -2387,10 +2387,10 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 4
+  m_Lightmapping: 1
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
-  m_BounceIntensity: 177.92
+  m_BounceIntensity: 23.8
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
   m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
@@ -2470,6 +2470,66 @@ Transform:
   - {fileID: 1313481650}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1285905789
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: bddebcc1bcb8d774f9269f110c98abd9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bddebcc1bcb8d774f9269f110c98abd9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bddebcc1bcb8d774f9269f110c98abd9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bddebcc1bcb8d774f9269f110c98abd9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bddebcc1bcb8d774f9269f110c98abd9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bddebcc1bcb8d774f9269f110c98abd9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bddebcc1bcb8d774f9269f110c98abd9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: bddebcc1bcb8d774f9269f110c98abd9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 13d4b4b1e56f2b947b6fe6889bd6fecd, type: 2}
+    - target: {fileID: -7511558181221131132, guid: bddebcc1bcb8d774f9269f110c98abd9, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 11bc908094a827f4599773cc17870594, type: 2}
+    - target: {fileID: 919132149155446097, guid: bddebcc1bcb8d774f9269f110c98abd9, type: 3}
+      propertyPath: m_Name
+      value: ForestTerrainBrighter
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: bddebcc1bcb8d774f9269f110c98abd9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: bddebcc1bcb8d774f9269f110c98abd9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1762516202}
+  m_SourcePrefab: {fileID: 100100000, guid: bddebcc1bcb8d774f9269f110c98abd9, type: 3}
 --- !u!1 &1313481649
 GameObject:
   m_ObjectHideFlags: 0
@@ -2971,6 +3031,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1762516201 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: bddebcc1bcb8d774f9269f110c98abd9, type: 3}
+  m_PrefabInstance: {fileID: 1285905789}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &1762516202
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1762516201}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -7177757108918607533, guid: bddebcc1bcb8d774f9269f110c98abd9, type: 3}
 --- !u!1001 &1799789467
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3047,6 +3134,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: f02a20161cccfe544aef7b5654688876, type: 2}
+    - target: {fileID: -1486076326126620870, guid: 9e22006029119cd479de7bc61104e214, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: -1120989108687609925, guid: 9e22006029119cd479de7bc61104e214, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -3747,3 +3838,4 @@ SceneRoots:
   - {fileID: 1541562047}
   - {fileID: 1799789467}
   - {fileID: 1232387248}
+  - {fileID: 1285905789}
