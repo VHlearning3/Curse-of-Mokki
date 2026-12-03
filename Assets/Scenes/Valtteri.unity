@@ -640,7 +640,7 @@ ParticleSystemRenderer:
   m_FreeformStretching: 0
   m_RotateWithStretchDirection: 1
   m_UseCustomVertexStreams: 1
-  m_VertexStreams: 0003040508
+  m_VertexStreams: 000304
   m_UseCustomTrailVertexStreams: 0
   m_TrailVertexStreams: 00010304
   m_Mesh: {fileID: 0}
@@ -724,7 +724,7 @@ ParticleSystem:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-  moveWithTransform: 0
+  moveWithTransform: 1
   moveWithCustomTransform: {fileID: 0}
   scalingMode: 1
   randomSeed: 0
@@ -734,7 +734,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 6.06
+      scalar: 3
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -1229,7 +1229,7 @@ ParticleSystem:
     gravityModifier:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.2
+      scalar: 0.1
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -1282,7 +1282,7 @@ ParticleSystem:
   ShapeModule:
     serializedVersion: 6
     enabled: 1
-    type: 14
+    type: 0
     angle: 35.41
     length: 5
     boxThickness: {x: 0, y: 0, z: 0}
@@ -1541,7 +1541,7 @@ ParticleSystem:
     rateOverDistance:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.94
+      scalar: 3.9
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -1756,7 +1756,7 @@ ParticleSystem:
         m_RotationOrder: 4
     separateAxes: 0
   RotationModule:
-    enabled: 1
+    enabled: 0
     x:
       serializedVersion: 2
       minMaxState: 3
@@ -2109,7 +2109,7 @@ ParticleSystem:
     flipU: 0
     flipV: 0
   VelocityModule:
-    enabled: 1
+    enabled: 0
     x:
       serializedVersion: 2
       minMaxState: 0
@@ -2699,15 +2699,15 @@ ParticleSystem:
     m_Mode: 1
     m_Curve:
       serializedVersion: 2
-      minMaxState: 0
-      scalar: 0
+      minMaxState: 1
+      scalar: 1
       minScalar: 0
       maxCurve:
         serializedVersion: 2
         m_Curve:
         - serializedVersion: 3
-          time: 0
-          value: 0
+          time: 0.010116577
+          value: 0.71974564
           inSlope: 0
           outSlope: 0
           tangentMode: 0
@@ -2715,13 +2715,13 @@ ParticleSystem:
           inWeight: 0.33333334
           outWeight: 0.33333334
         - serializedVersion: 3
-          time: 1
+          time: 0.9935913
           value: 0
-          inSlope: 0
-          outSlope: 0
+          inSlope: -1.0387819
+          outSlope: -1.0387819
           tangentMode: 0
           weightedMode: 0
-          inWeight: 0.33333334
+          inWeight: 0.14193714
           outWeight: 0.33333334
         m_PreInfinity: 2
         m_PostInfinity: 2
@@ -2751,7 +2751,7 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
   LifetimeByEmitterSpeedModule:
-    enabled: 0
+    enabled: 1
     m_Curve:
       serializedVersion: 2
       minMaxState: 1
@@ -2763,20 +2763,20 @@ ParticleSystem:
         - serializedVersion: 3
           time: 0
           value: 1
-          inSlope: 0
-          outSlope: -0.8
+          inSlope: -0.711855
+          outSlope: -0.711855
           tangentMode: 0
           weightedMode: 0
           inWeight: 0.33333334
-          outWeight: 0.33333334
+          outWeight: 0.2175324
         - serializedVersion: 3
-          time: 1
-          value: 0.2
-          inSlope: -0.8
-          outSlope: 0
+          time: 0.98717946
+          value: 0.31464967
+          inSlope: -0.73280156
+          outSlope: -0.73280156
           tangentMode: 0
           weightedMode: 0
-          inWeight: 0.33333334
+          inWeight: 0.2077925
           outWeight: 0.33333334
         m_PreInfinity: 2
         m_PostInfinity: 2
@@ -2805,9 +2805,9 @@ ParticleSystem:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    m_Range: {x: 0, y: 1}
+    m_Range: {x: 0, y: 74.05}
   ForceModule:
-    enabled: 1
+    enabled: 0
     x:
       serializedVersion: 2
       minMaxState: 1
@@ -4237,7 +4237,7 @@ ParticleSystem:
         m_NumAlphaKeys: 2
     range: {x: 0, y: 1}
   CollisionModule:
-    enabled: 1
+    enabled: 0
     serializedVersion: 4
     type: 0
     collisionMode: 0
@@ -17102,19 +17102,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 20.875
+      value: 17.61
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.35
+      value: -0.135
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.209
+      value: 4.8
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9986466
+      value: 0.8210982
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
       propertyPath: m_LocalRotation.x
@@ -17122,7 +17122,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.05200926
+      value: 0.5707871
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
       propertyPath: m_LocalRotation.z
@@ -17134,7 +17134,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: -5.963
+      value: 69.61
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -17600,6 +17600,75 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 8691780276856062721, guid: 122565bad624c464683bc67ad032f57f, type: 3}
+--- !u!1001 &2030700584
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3235227281109709895, guid: 71e62833747daeb4f8b66e510f48c66b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f749bdf4a1b0fb74d96492810d4cbd8d, type: 2}
+    - target: {fileID: 4027672042359608722, guid: 71e62833747daeb4f8b66e510f48c66b, type: 3}
+      propertyPath: m_Name
+      value: SM_Cabin (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4372708053413105448, guid: 71e62833747daeb4f8b66e510f48c66b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -70.82059
+      objectReference: {fileID: 0}
+    - target: {fileID: 4372708053413105448, guid: 71e62833747daeb4f8b66e510f48c66b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.8435185
+      objectReference: {fileID: 0}
+    - target: {fileID: 4372708053413105448, guid: 71e62833747daeb4f8b66e510f48c66b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -304.24106
+      objectReference: {fileID: 0}
+    - target: {fileID: 4372708053413105448, guid: 71e62833747daeb4f8b66e510f48c66b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.1773424
+      objectReference: {fileID: 0}
+    - target: {fileID: 4372708053413105448, guid: 71e62833747daeb4f8b66e510f48c66b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4372708053413105448, guid: 71e62833747daeb4f8b66e510f48c66b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.9841492
+      objectReference: {fileID: 0}
+    - target: {fileID: 4372708053413105448, guid: 71e62833747daeb4f8b66e510f48c66b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4372708053413105448, guid: 71e62833747daeb4f8b66e510f48c66b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4372708053413105448, guid: 71e62833747daeb4f8b66e510f48c66b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -159.57
+      objectReference: {fileID: 0}
+    - target: {fileID: 4372708053413105448, guid: 71e62833747daeb4f8b66e510f48c66b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8366707758930453550, guid: 71e62833747daeb4f8b66e510f48c66b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f749bdf4a1b0fb74d96492810d4cbd8d, type: 2}
+    - target: {fileID: 9063880899845749125, guid: 71e62833747daeb4f8b66e510f48c66b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 01ab8d11189a3224f9681ee5f8fbb069, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 71e62833747daeb4f8b66e510f48c66b, type: 3}
 --- !u!1 &2050166577 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -1063203228461421988, guid: c69a62ee253e4314c9b2af3bd95ee8b2, type: 3}
@@ -17687,6 +17756,7 @@ SceneRoots:
   m_Roots:
   - {fileID: 798042948}
   - {fileID: 1658411964}
+  - {fileID: 2030700584}
   - {fileID: 2007997354}
   - {fileID: 1564303209}
   - {fileID: 1313106124}
