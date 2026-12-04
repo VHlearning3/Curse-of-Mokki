@@ -1104,9 +1104,12 @@ MonoBehaviour:
   runState: Run
   attackState: Attack
   crossFadeSeconds: 0.15
-  howlSound: 
-  chaseSound: 
+  howlSound: SFX_WolfHowling
+  chaseSound: SFX_WolfChase
   attackSound: 
+  howlVolume: 0.8
+  chaseVolume: 0.8
+  soundFadeOut: 1
   state: 0
   targetPoint: 0
   distanceToPlayer: 0

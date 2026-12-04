@@ -56,10 +56,17 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
     [SerializeField] string attackState = "Attack";
     [SerializeField, Min(0f)] float crossFadeSeconds = 0.15f;
 
-    [Header("Sounds (AudioManager names, empty = none). GDD: SFX_WolfHowling, SFX_WolfChase, SFX_WolfAttack")]
-    [SerializeField] string howlSound = "";
-    [SerializeField] string chaseSound = "";
+    [Header("Sounds (names in Assets/Audio/Resources, empty = none). GDD: SFX_WolfHowling, SFX_WolfChase, SFX_WolfAttack")]
+    [Tooltip("Plays when the chase starts (SFX_WolfHowling picks one of SFX_WolfHowling1…3). Fades out when the chase ends.")]
+    [SerializeField] string howlSound = "SFX_WolfHowling";
+    [Tooltip("Loops while the wolf chases (SFX_WolfChase = growling). Fades out when the chase ends.")]
+    [SerializeField] string chaseSound = "SFX_WolfChase";
+    [Tooltip("Short sound when the wolf catches the player (through AudioManager).")]
     [SerializeField] string attackSound = "";
+    [SerializeField, Range(0f, 1f)] float howlVolume = 0.8f;
+    [SerializeField, Range(0f, 1f)] float chaseVolume = 0.8f;
+    [Tooltip("Seconds for the howl and growl to fade out when the chase ends, the player dies or respawns.")]
+    [SerializeField, Min(0f)] float soundFadeOut = 1f;
 
     [Header("Debug (live values)")]
     [SerializeField] State state;
@@ -77,6 +84,11 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
     float timer;
     int currentAnim;
     bool chaseSoundPlayed;
+    AudioSource howlSource;
+    AudioSource chaseSource;
+    float howlLevel, chaseLevel;      // 0..1 fade multipliers
+    bool howlFading, chaseFading;
+    bool soundsPaused;
 
     void Awake() => SavePointSystem.Register(this);
 
@@ -90,6 +102,7 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
         targetPoint = 1;
         timer = 0f;
         chaseSoundPlayed = false;
+        StopSounds(immediately: true);
         currentAnim = 0;
         if (path != null && path.Count > 0)
         {
@@ -122,6 +135,7 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
 
     void Update()
     {
+        UpdateSounds(Time.unscaledDeltaTime);
         if (MenuUtility.AnyMenuOpen) return;
         Step(Time.deltaTime);
     }
@@ -140,8 +154,8 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
             case State.Chasing:
                 if (CheckEnd()) break;
                 if (timer > 0f) { timer -= dt; break; }
-                if (!chaseSoundPlayed) { chaseSoundPlayed = true; Play(chaseSound); }
-                if (madness.IsDead) { state = State.Done; PlayAnim(idleState); break; }
+                if (!chaseSoundPlayed) { chaseSoundPlayed = true; StartLoop(ref chaseSource, chaseSound, true, ref chaseLevel, ref chaseFading); }
+                if (madness.IsDead) { state = State.Done; PlayAnim(idleState); StopSounds(false); break; }
                 if (distanceToPlayer <= lungeDistance && CanTouchPlayer()) { state = State.Lunging; break; }
                 float speed = (maxGapDistance > 0f && distanceToPlayer > maxGapDistance) ? catchUpSpeed : chaseSpeed;
                 FollowRoute(speed, dt);
@@ -171,7 +185,7 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
         if (state != State.Waiting) return;
         state = State.Chasing;
         timer = startDelay;
-        Play(howlSound);
+        StartLoop(ref howlSource, howlSound, false, ref howlLevel, ref howlFading);
         OnChaseStarted?.Invoke();
     }
 
@@ -181,6 +195,7 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
         state = State.Done;
         timer = Mathf.Max(0.01f, disappearDelay);
         PlayAnim(idleState);
+        StopSounds(false);
         OnChaseEnded?.Invoke();
         return true;
     }
@@ -204,6 +219,7 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
         timer = 0f;
         PlayAnim(attackState);
         Play(attackSound);
+        StopSounds(false);
         if (alwaysKill) madness.SetMadness(100f);
         madness.TakeHit();
         OnCaughtPlayer?.Invoke();
@@ -263,6 +279,64 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
         }
         return true;
     }
+
+    // --- Long sounds (howl, growl): own 2D AudioSources so they can loop and stop ---
+
+    void StartLoop(ref AudioSource source, string sound, bool loop, ref float level, ref bool fading)
+    {
+        if (string.IsNullOrEmpty(sound)) return;
+        var clip = ClipLookup.Get(sound);
+        if (clip == null) return;
+        if (source == null)
+        {
+            source = gameObject.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.spatialBlend = 0f;
+        }
+        source.clip = clip;
+        source.loop = loop;
+        level = 1f;
+        fading = false;
+        source.volume = 0f;
+        source.Play();
+        UpdateSounds(0f);
+    }
+
+    /// <summary>Fades out (or stops at once) the howl and the growl.</summary>
+    void StopSounds(bool immediately)
+    {
+        howlFading = chaseFading = true;
+        if (!immediately && soundFadeOut > 0f) return;
+        howlLevel = chaseLevel = 0f;
+        if (howlSource != null) howlSource.Stop();
+        if (chaseSource != null) chaseSource.Stop();
+    }
+
+    void UpdateSounds(float dt)
+    {
+        bool menu = MenuUtility.AnyMenuOpen;
+        if (menu != soundsPaused)
+        {
+            soundsPaused = menu;
+            if (howlSource != null) { if (menu) howlSource.Pause(); else howlSource.UnPause(); }
+            if (chaseSource != null) { if (menu) chaseSource.Pause(); else chaseSource.UnPause(); }
+        }
+        if (menu) return;
+        float step = soundFadeOut > 0f ? dt / soundFadeOut : 1f;
+        float sfx = GameSettings.EffectiveSfxVolume;
+        Fade(howlSource, ref howlLevel, howlFading, howlVolume * sfx, step);
+        Fade(chaseSource, ref chaseLevel, chaseFading, chaseVolume * sfx, step);
+    }
+
+    static void Fade(AudioSource source, ref float level, bool fading, float volume, float step)
+    {
+        if (source == null) return;
+        if (fading) level = Mathf.MoveTowards(level, 0f, step);
+        source.volume = level * volume;
+        if (fading && level <= 0f && source.isPlaying) source.Stop();
+    }
+
+    void OnDisable() => StopSounds(immediately: true);
 
     static void Play(string sound)
     {
