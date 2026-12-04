@@ -942,6 +942,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: kaappianimoitu
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 9053885e92c63904c81ce99e16b8854f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -991,6 +995,7 @@ GameObject:
   - component: {fileID: 652261373}
   - component: {fileID: 652261372}
   - component: {fileID: 652261371}
+  - component: {fileID: 652261374}
   m_Layer: 0
   m_Name: Cutscene_Closet
   m_TagString: Untagged
@@ -1061,6 +1066,20 @@ Transform:
   - {fileID: 1897200842}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: -5.637, y: -38.709, z: 2.282}
+--- !u!114 &652261374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 652261370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ab39cbb926508b4d948ea01c2cda4ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClosetCatch
+  player: {fileID: 1263499249}
+  cutscene: {fileID: 652261371}
 --- !u!1 &652336393
 GameObject:
   m_ObjectHideFlags: 0
