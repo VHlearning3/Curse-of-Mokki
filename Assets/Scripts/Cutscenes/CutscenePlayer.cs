@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Playables;
+using UnityEngine.Events;
 
 public class CutscenePlayer : MonoBehaviour
 {
@@ -10,6 +11,13 @@ public class CutscenePlayer : MonoBehaviour
     [SerializeField] private Camera playerCamera;
     [SerializeField] private PlayableDirector director;
     [SerializeField] private ScreenFade fade;
+    [SerializeField] private Transform playerEndPoint;
+
+    // ----- Settings -----
+    [SerializeField] private bool playOnStart = true;
+
+    // ----- Events -----
+    [SerializeField] private UnityEvent onEnded;
 
     // ----- State -----
     private bool isPlaying;
@@ -17,7 +25,10 @@ public class CutscenePlayer : MonoBehaviour
 
     void Start()
     {
-        StartCutscene();
+        if (playOnStart)
+        {
+            StartCutscene();
+        }
     }
 
     void Update()
@@ -42,7 +53,7 @@ public class CutscenePlayer : MonoBehaviour
         }
     }
 
-    void StartCutscene()
+    public void StartCutscene()
     {
         player.SetControlEnabled(false);
         cutsceneCamera.gameObject.SetActive(true);
@@ -60,11 +71,21 @@ public class CutscenePlayer : MonoBehaviour
 
     void EndCutscene()
     {
+        MovePlayerToEndPoint();
         player.SetControlEnabled(true);
         cutsceneCamera.gameObject.SetActive(false);
         director.Stop();
         playerCamera.gameObject.SetActive(true);
         isFadingOut = false;
         fade.FadeToClear();
+        onEnded.Invoke();
+    }
+
+    void MovePlayerToEndPoint()
+    {
+        if (playerEndPoint != null)
+        {
+            SavePointSystem.Teleport(player.transform, playerEndPoint.position, playerEndPoint.rotation);
+        }
     }
 }
