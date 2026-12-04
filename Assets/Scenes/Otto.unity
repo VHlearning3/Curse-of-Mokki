@@ -1041,6 +1041,8 @@ PlayableDirector:
     value: {fileID: 1897200839}
   - key: {fileID: 485050541695732185, guid: 1f79e62ab64e1944d887e6ab019169f4, type: 2}
     value: {fileID: 573899950}
+  - key: {fileID: 2380242702758452294, guid: 1f79e62ab64e1944d887e6ab019169f4, type: 2}
+    value: {fileID: 1400150217}
   m_ExposedReferences:
     m_References: []
 --- !u!4 &652261373
@@ -2096,6 +2098,97 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1436554179}
   m_LocalEulerAnglesHint: {x: 9.857462, y: 146.8618, z: 353.6223}
+--- !u!1001 &1400150216
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 20.11
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 17.863548
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.99995667
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.009311234
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 1.067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
+      propertyPath: m_Name
+      value: Cultist_Closet
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1400150218}
+  m_SourcePrefab: {fileID: 100100000, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
+--- !u!1 &1400150217 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
+  m_PrefabInstance: {fileID: 1400150216}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &1400150218
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1400150217}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 47ff43b213a1f2844b9c0822f3040d7c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1436554176
 GameObject:
   m_ObjectHideFlags: 0
@@ -2934,3 +3027,4 @@ SceneRoots:
   - {fileID: 1876256736}
   - {fileID: 2113613192}
   - {fileID: 573899948}
+  - {fileID: 1400150216}
