@@ -1905,6 +1905,21 @@ MonoBehaviour:
   director: {fileID: 1436554178}
   fade: {fileID: 535297362}
   playerEndPoint: {fileID: 652336394}
+  onEnded:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 699933945}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   playOnStart: 0
 --- !u!320 &1436554178
 PlayableDirector:
@@ -2205,6 +2220,9 @@ MonoBehaviour:
   director: {fileID: 1652966766}
   fade: {fileID: 535297362}
   playerEndPoint: {fileID: 1557686590}
+  onEnded:
+    m_PersistentCalls:
+      m_Calls: []
   playOnStart: 0
 --- !u!1 &1876256732
 GameObject:
