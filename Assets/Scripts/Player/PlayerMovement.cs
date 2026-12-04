@@ -33,6 +33,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private bool isHidden;
     [SerializeField] private int hidingSpotsNearby;
     [SerializeField] private float hideDrainMultiplier = 0.3f;
+    [SerializeField] private HidingSpot currentSpot;
     private PlayerMadness madness;
     
     public bool IsHidden => isHidden;
@@ -85,6 +86,10 @@ public class PlayerMovement : MonoBehaviour
         if (Keyboard.current.eKey.wasPressedThisFrame && hidingSpotsNearby > 0)
         {
             isHidden = !isHidden;
+            if (isHidden)
+            {
+                MoveIntoHidingSpot();
+            }
         }
 
         if (madness != null)
@@ -98,6 +103,16 @@ public class PlayerMovement : MonoBehaviour
                 madness.EndDrain(this);
             }
         }
+    }
+
+    void MoveIntoHidingSpot()
+    {
+        if (currentSpot == null)
+        {
+            return;
+        }
+
+        SavePointSystem.Teleport(transform, currentSpot.HidePoint.position, currentSpot.HidePoint.rotation);
     }
 
     void HandleMovement()
@@ -248,6 +263,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (other.CompareTag("HidingSpot"))
         {
+            currentSpot = other.GetComponent<HidingSpot>();
             hidingSpotsNearby += 1;
         }
     }
