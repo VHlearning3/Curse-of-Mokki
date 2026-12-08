@@ -31,7 +31,6 @@ public class PlayerMovement : MonoBehaviour
     // ----- Hiding -----
     [Header("Hiding")]
     [SerializeField] private bool isHidden;
-    [SerializeField] private int hidingSpotsNearby;
     [SerializeField] private float hideDrainMultiplier = 0.3f;
     [SerializeField] private HidingSpot currentSpot;
     private PlayerMadness madness;
@@ -262,25 +261,5 @@ public class PlayerMovement : MonoBehaviour
         }
         controller.height = Mathf.Lerp(controller.height, targetColliderHeight, crouchSmooth * Time.deltaTime);
         controller.center = new Vector3 (0f, (controller.height - standColliderHeight) / 2f, 0f);
-    }
-    
-
-        
-    
-    void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("HidingSpot"))
-        {
-            currentSpot = other.GetComponent<HidingSpot>();
-            hidingSpotsNearby += 1;
-        }
-    }
-
-    void OnTriggerExit(Collider other)
-    {
-        if (other.CompareTag("HidingSpot"))
-        {
-            hidingSpotsNearby -= 1;
-        }
     }
 }
