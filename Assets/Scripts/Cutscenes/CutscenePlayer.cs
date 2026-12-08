@@ -18,6 +18,7 @@ public class CutscenePlayer : MonoBehaviour
 
     // ----- Events -----
     [SerializeField] private UnityEvent onEnded;
+    [SerializeField] private UnityEvent onStarted;
 
     // ----- State -----
     private bool isPlaying;
@@ -60,6 +61,7 @@ public class CutscenePlayer : MonoBehaviour
         director.Play();
         playerCamera.gameObject.SetActive(false);
         isPlaying = true;
+        onStarted.Invoke();
     }
 
     void StartFadeOut()

@@ -5,6 +5,7 @@ public class ClosetCatch : MonoBehaviour
     // ----- References -----
     [SerializeField] private PlayerMovement player;
     [SerializeField] private CutscenePlayer cutscene;
+    [SerializeField] private CultistAI cultist;
 
     // ----- State -----
     private bool wasHidden;
@@ -12,7 +13,7 @@ public class ClosetCatch : MonoBehaviour
 
     void Update()
     {
-        if (PlayerJustHid() && !hasPlayed)
+        if (PlayerJustHid() && CultistIsHunting() && !hasPlayed)
         {
             hasPlayed = true;
             cutscene.StartCutscene();
@@ -24,5 +25,14 @@ public class ClosetCatch : MonoBehaviour
     bool PlayerJustHid()
     {
         return player.IsHidden && !wasHidden;
+    }
+
+    bool CultistIsHunting()
+    {
+        CultistAI.State state = cultist.CurrentState;
+
+        return state == CultistAI.State.Chase
+            || state == CultistAI.State.Attack
+            || state == CultistAI.State.Search;
     }
 }
