@@ -1387,6 +1387,70 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   promptText: 'E: Hide'
+--- !u!1 &628763420
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 628763422}
+  - component: {fileID: 628763421}
+  m_Layer: 0
+  m_Name: NavMesh Surface
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &628763421
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 628763420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
+  m_SerializedVersion: 0
+  m_AgentTypeID: 0
+  m_CollectObjects: 0
+  m_Size: {x: 10, y: 10, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+  m_LayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_UseGeometry: 1
+  m_DefaultArea: 0
+  m_GenerateLinks: 0
+  m_IgnoreNavMeshAgent: 1
+  m_IgnoreNavMeshObstacle: 1
+  m_OverrideTileSize: 0
+  m_TileSize: 256
+  m_OverrideVoxelSize: 0
+  m_VoxelSize: 0.16666667
+  m_MinRegionArea: 2
+  m_NavMeshData: {fileID: 23800000, guid: d4681d2e4ddfe52449b7136452043425, type: 2}
+  m_BuildHeightMesh: 0
+--- !u!4 &628763422
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 628763420}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 11.298417, y: 1, z: 20.503403}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &652261370
 GameObject:
   m_ObjectHideFlags: 0
@@ -1789,7 +1853,7 @@ Transform:
   m_GameObject: {fileID: 830051584}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.13556, y: 1, z: 6.3758}
+  m_LocalPosition: {x: -6.13556, y: 1.46, z: 6.3758}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3508,14 +3572,50 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7956919756574189296, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e14e6e169fa41b04d8c87a8cee39f153, type: 2}
+    - target: {fileID: -5482733386333829992, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e14e6e169fa41b04d8c87a8cee39f153, type: 2}
+    - target: {fileID: -5046502940045579902, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4501bb1cb6840ce448ae57b7b714cce3, type: 2}
     - target: {fileID: 919132149155446097, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
       propertyPath: m_Name
       value: Cultist_Closet
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
       propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2241179971819198079, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4944364462592149476, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5066289879930537594, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4501bb1cb6840ce448ae57b7b714cce3, type: 2}
+    - target: {fileID: 5557908140294689414, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4501bb1cb6840ce448ae57b7b714cce3, type: 2}
+    - target: {fileID: 5557908140294689414, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3b7a8160907a2f942a7c77aebb0237d8, type: 2}
+    - target: {fileID: 8417361359673230750, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 7caf6d5ee89f8644f953c1f967b25baf, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4815,6 +4915,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy_Cultist
       objectReference: {fileID: 0}
+    - target: {fileID: 7688253620266007382, guid: 9244086b7373e2f41aae8c6ff4e9e05d, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5009,6 +5113,7 @@ PrefabInstance:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 628763422}
   - {fileID: 430440202}
   - {fileID: 1172083693}
   - {fileID: 535297361}
