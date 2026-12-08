@@ -46,8 +46,24 @@ public class PlayerInteraction : MonoBehaviour
         }
     }
 
+    bool CanInteract()
+    {
+        if (MenuUtility.AnyMenuOpen)
+        {
+            return false;
+        }
+
+        return playerMovement.ControlEnabled;
+    }
+
     void Update()
     {
+        if (!CanInteract())
+        {
+            ShowPrompt(null);
+            return;
+        }
+
         if (playerMovement.IsHidden)
         {
             HandleHidden();
