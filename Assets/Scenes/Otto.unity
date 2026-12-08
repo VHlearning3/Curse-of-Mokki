@@ -2779,6 +2779,7 @@ GameObject:
   - component: {fileID: 1263499257}
   - component: {fileID: 1263499258}
   - component: {fileID: 1263499259}
+  - component: {fileID: 1263499260}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -3017,6 +3018,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
   startItems: []
   slots: []
+--- !u!114 &1263499260
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1263499248}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18d8a3f9fd7e8e8409eb7535b2990a52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoneThrower
+  playerCamera: {fileID: 547341078}
+  inventory: {fileID: 1263499259}
+  stoneItem: {fileID: 11400000, guid: 515511c1a0a93c84eaf1f53d33e556f4, type: 2}
+  stonePrefab: {fileID: 44752542733288206, guid: 188df10876c28be468da1acee0a32364, type: 3}
+  throwSpeed: 15
+  spawnDistance: 0.8
 --- !u!1001 &1294385232
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4833,6 +4852,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &4538182090256078869
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 19084337395659917, guid: 188df10876c28be468da1acee0a32364, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 8.105356
+      objectReference: {fileID: 0}
+    - target: {fileID: 19084337395659917, guid: 188df10876c28be468da1acee0a32364, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.3033692
+      objectReference: {fileID: 0}
+    - target: {fileID: 19084337395659917, guid: 188df10876c28be468da1acee0a32364, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 9.5200405
+      objectReference: {fileID: 0}
+    - target: {fileID: 19084337395659917, guid: 188df10876c28be468da1acee0a32364, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -4.3297806e-17
+      objectReference: {fileID: 0}
+    - target: {fileID: 19084337395659917, guid: 188df10876c28be468da1acee0a32364, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -4.3297806e-17
+      objectReference: {fileID: 0}
+    - target: {fileID: 19084337395659917, guid: 188df10876c28be468da1acee0a32364, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 19084337395659917, guid: 188df10876c28be468da1acee0a32364, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 19084337395659917, guid: 188df10876c28be468da1acee0a32364, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 19084337395659917, guid: 188df10876c28be468da1acee0a32364, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 19084337395659917, guid: 188df10876c28be468da1acee0a32364, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 794918002113752631, guid: 188df10876c28be468da1acee0a32364, type: 3}
+      propertyPath: m_Name
+      value: Stone_Thrown
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 188df10876c28be468da1acee0a32364, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -4867,3 +4943,4 @@ SceneRoots:
   - {fileID: 862738125}
   - {fileID: 1361946622}
   - {fileID: 1168364899}
+  - {fileID: 4538182090256078869}
