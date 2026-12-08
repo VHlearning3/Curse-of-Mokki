@@ -77,6 +77,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c42b58dbfe434f141985960cff2fa814, type: 3}
       insertIndex: -1
       addedObject: {fileID: 9132251467285646634}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c42b58dbfe434f141985960cff2fa814, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8245092441267032829}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c42b58dbfe434f141985960cff2fa814, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 793144513278747857}
   m_SourcePrefab: {fileID: 100100000, guid: c42b58dbfe434f141985960cff2fa814, type: 3}
 --- !u!1 &794918002113752631 stripped
 GameObject:
@@ -144,3 +150,45 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThrownStone
   noiseRange: 12
+--- !u!114 &8245092441267032829
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 794918002113752631}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa20fbd2ee9d94e4e9b605c1b7f5ed30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemPickup
+  inventory: {fileID: 0}
+  item: {fileID: 11400000, guid: 515511c1a0a93c84eaf1f53d33e556f4, type: 2}
+--- !u!114 &793144513278747857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 794918002113752631}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e0d0b88574e8ca4bb0055bc4369920a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interactable
+  onInteract:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8245092441267032829}
+        m_TargetAssemblyTypeName: ItemPickup, Assembly-CSharp
+        m_MethodName: PickUp
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  promptText: 'E: Pick up'

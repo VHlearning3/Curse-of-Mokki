@@ -6,6 +6,14 @@ public class ItemPickup : MonoBehaviour
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private ItemData item;
 
+    void Awake()
+    {
+        if (inventory == null)
+        {
+            inventory = FindFirstObjectByType<PlayerInventory>();
+        }
+    }
+
     public void PickUp()
     {
         int added = inventory.Add(item);
