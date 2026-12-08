@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -5,34 +6,43 @@ public class PlayerInteraction : MonoBehaviour
 {
     // ----- References -----
     [SerializeField] private Camera playerCamera;
+    [SerializeField] private TMP_Text promptLabel;
 
     // ----- Settings -----
     [SerializeField] private float interactRange = 3f;
 
-    void Update()
-    {
-        if (Keyboard.current.eKey.wasPressedThisFrame)
-        {
-            TryInteract();
-        }
-    }
-
-    void TryInteract()
+    Interactable FindTarget()
     {
         Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
 
         if (!Physics.Raycast(ray, out RaycastHit hit, interactRange, ~0, QueryTriggerInteraction.Ignore))
         {
-            return;
+            return null;
         }
 
-        Interactable target = hit.collider.GetComponent<Interactable>();
+        return hit.collider.GetComponent<Interactable>();
+    }
 
+    void ShowPrompt(Interactable target)
+    {
         if (target == null)
         {
+            promptLabel.gameObject.SetActive(false);
             return;
         }
 
-        target.Interact();
+        promptLabel.text = target.PromptText;
+        promptLabel.gameObject.SetActive(true);
+    }
+
+    void Update()
+    {
+        Interactable target = FindTarget();
+        ShowPrompt(target);
+
+        if (target != null && Keyboard.current.eKey.wasPressedThisFrame)
+        {
+            target.Interact();
+        }
     }
 }
