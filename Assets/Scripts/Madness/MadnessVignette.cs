@@ -5,6 +5,7 @@ using UnityEngine.Rendering.Universal;
 /// <summary>
 /// Red madness edges (own URP Volume): from 50 % madness, stronger in the danger zone and building up while
 /// draining. The camera needs Post Processing on.
+/// The Inspector shows the main settings only; the rest are under "Advanced" (see MadnessVignetteEditor below).
 /// </summary>
 public class MadnessVignette : MonoBehaviour
 {
@@ -51,10 +52,10 @@ public class MadnessVignette : MonoBehaviour
     [Tooltip("How fast the effect follows changes (per second). Higher = snappier.")]
     [SerializeField, Min(0.01f)] float smoothingSpeed = 0.5f;
 
-    [Header("Debug (live values)")]
-    [SerializeField] float currentEdgeIntensity;
-    [SerializeField] float currentBuildUp;
-    [SerializeField] float currentTint;
+    // Live values (not shown in the Inspector)
+    float currentEdgeIntensity;
+    float currentBuildUp;
+    float currentTint;
 
     Volume volume;
     VolumeProfile profile;
@@ -142,3 +143,73 @@ public class MadnessVignette : MonoBehaviour
         colorAdjustments.colorFilter.Override(Color.Lerp(Color.white, tintColor, currentTint));
     }
 }
+
+#if UNITY_EDITOR
+/// <summary>Simple Inspector for MadnessVignette: main settings first, the fine tuning folded under "Advanced".</summary>
+[UnityEditor.CustomEditor(typeof(MadnessVignette))]
+class MadnessVignetteEditor : UnityEditor.Editor
+{
+    static bool showAdvanced;
+
+    public override void OnInspectorGUI()
+    {
+        serializedObject.Update();
+
+        Title("Red edges");
+        var edgesOn = Field("enableEdges", "On");
+        using (new UnityEditor.EditorGUI.DisabledScope(!edgesOn.boolValue))
+        {
+            Field("edgeColor", "Color");
+            Field("startPercent", "Starts at madness %");
+            Field("preDangerIntensity", "Strength before danger zone");
+            Field("dangerIntensity", "Strength in danger zone");
+            Field("maxIntensity", "Max strength");
+        }
+
+        Title("Red tint (danger zone)");
+        var tintOn = Field("enableTint", "On");
+        using (new UnityEditor.EditorGUI.DisabledScope(!tintOn.boolValue))
+        {
+            Field("tintColor", "Color");
+            Field("maxTintStrength", "Max strength");
+        }
+
+        Title("Pulse (danger zone)");
+        var pulseOn = Field("enablePulse", "On");
+        using (new UnityEditor.EditorGUI.DisabledScope(!pulseOn.boolValue))
+        {
+            Field("pulseAmount", "Amount");
+            Field("pulseSpeed", "Pulses per second");
+        }
+
+        UnityEditor.EditorGUILayout.Space();
+        showAdvanced = UnityEditor.EditorGUILayout.Foldout(showAdvanced, "Advanced", true);
+        if (showAdvanced)
+        {
+            UnityEditor.EditorGUI.indentLevel++;
+            Field("madness", "Player Madness");
+            Field("preDangerCurve", "Growth curve before danger zone");
+            Field("buildUpPerSecond", "Build-up per second");
+            Field("buildUpFadePerSecond", "Build-up fade per second");
+            Field("edgeSmoothness", "Edge softness");
+            Field("smoothingSpeed", "Follow speed");
+            UnityEditor.EditorGUI.indentLevel--;
+        }
+
+        serializedObject.ApplyModifiedProperties();
+    }
+
+    static void Title(string text)
+    {
+        UnityEditor.EditorGUILayout.Space();
+        UnityEditor.EditorGUILayout.LabelField(text, UnityEditor.EditorStyles.boldLabel);
+    }
+
+    UnityEditor.SerializedProperty Field(string name, string label)
+    {
+        var p = serializedObject.FindProperty(name);
+        UnityEditor.EditorGUILayout.PropertyField(p, new GUIContent(label, p.tooltip));
+        return p;
+    }
+}
+#endif
