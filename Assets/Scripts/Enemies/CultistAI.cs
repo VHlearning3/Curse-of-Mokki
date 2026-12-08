@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.AI;
 
 /// <summary>
 /// Cultist (GDD): patrols a PatrolPath, chases the player on sight and hits (PlayerMadness.TakeHit:
@@ -125,6 +126,7 @@ public class CultistAI : MonoBehaviour, IRespawnResettable, INoiseListener
 
     Vector3 startPosition;
     Quaternion startRotation;
+    NavMeshPath navPath;
 
     void Awake()
     {
@@ -180,6 +182,7 @@ public class CultistAI : MonoBehaviour, IRespawnResettable, INoiseListener
 
     void Start()
     {
+        navPath = new NavMeshPath();
         madness = playerMadness != null ? playerMadness : FindFirstObjectByType<PlayerMadness>();
         if (madness != null)
         {
@@ -375,6 +378,31 @@ public class CultistAI : MonoBehaviour, IRespawnResettable, INoiseListener
         return true;
     }
 
+    Vector3 NextStepTowards(Vector3 target)
+    {
+        if (!NavMesh.SamplePosition(transform.position, out NavMeshHit start, 2f, NavMesh.AllAreas))
+        {
+            return target;
+        }
+
+        if (!NavMesh.SamplePosition(target, out NavMeshHit end, 2f, NavMesh.AllAreas))
+        {
+            return target;
+        }
+
+        if (!NavMesh.CalculatePath(start.position, end.position, NavMesh.AllAreas, navPath))
+        {
+            return target;
+        }
+
+        if (navPath.corners.Length < 2)
+        {
+            return target;
+        }
+
+        return navPath.corners[1];
+    }
+
     /// <summary>Walks towards a point. Returns true when it is reached.</summary>
     bool MoveTowards(Vector3 target, float speed, float animSpeed, float dt) => MoveTowards(target, speed, animSpeed, dt, null, 1f);
 
@@ -386,8 +414,11 @@ public class CultistAI : MonoBehaviour, IRespawnResettable, INoiseListener
         float distance = to.magnitude;
         if (distance <= pointReachDistance) return true;
 
-        Face(to, dt);
-        transform.position += to / distance * Mathf.Min(speed * dt, distance);
+        Vector3 step = NextStepTowards(target) - transform.position;
+        step.y = 0f;
+        if (step.sqrMagnitude < 0.0001f) step = to;
+        Face(step, dt);
+        transform.position += step.normalized * Mathf.Min(speed * dt, distance);
         if (snapToGround) SnapToGround();
         if (string.IsNullOrEmpty(preferredState) || !PlayAnim(preferredState, preferredSpeed)) PlayAnim(walkState, animSpeed);
         return false;
