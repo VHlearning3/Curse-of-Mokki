@@ -3034,6 +3034,7 @@ MonoBehaviour:
   inventory: {fileID: 1263499259}
   stoneItem: {fileID: 11400000, guid: 515511c1a0a93c84eaf1f53d33e556f4, type: 2}
   stonePrefab: {fileID: 44752542733288206, guid: 188df10876c28be468da1acee0a32364, type: 3}
+  playerMovement: {fileID: 1263499249}
   throwSpeed: 15
   spawnDistance: 0.8
 --- !u!1001 &1294385232

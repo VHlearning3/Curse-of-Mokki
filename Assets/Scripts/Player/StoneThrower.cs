@@ -8,14 +8,30 @@ public class StoneThrower : MonoBehaviour
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private ItemData stoneItem;
     [SerializeField] private Rigidbody stonePrefab;
+    [SerializeField] private PlayerMovement playerMovement;
 
     // ----- Settings -----
     [SerializeField] private float throwSpeed = 15f;
     [SerializeField] private float spawnDistance = 0.8f;
 
+    bool CanThrow()
+    {
+        if (MenuUtility.AnyMenuOpen)
+        {
+            return false;
+        }
+
+        if (playerMovement.IsHidden)
+        {
+            return false;
+        }
+
+        return playerMovement.ControlEnabled;
+    }
+
     void Update()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (CanThrow() && Mouse.current.leftButton.wasPressedThisFrame)
         {
             TryThrow();
         }
