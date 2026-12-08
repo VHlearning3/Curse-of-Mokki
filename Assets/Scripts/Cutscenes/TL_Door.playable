@@ -23,9 +23,9 @@ MonoBehaviour:
   m_Clips:
   - m_Version: 1
     m_Start: 0
-    m_ClipIn: 0
+    m_ClipIn: 0.25
     m_Asset: {fileID: 1603467539647010400}
-    m_Duration: 2.5810713975224644
+    m_Duration: 2.3310713975224644
     m_TimeScale: 1
     m_ParentTrack: {fileID: -494302102563734408}
     m_EaseInDuration: 0
