@@ -946,7 +946,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 9053885e92c63904c81ce99e16b8854f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 29.829872
+      value: 29.89
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9053885e92c63904c81ce99e16b8854f, type: 3}
       propertyPath: m_LocalPosition.y
@@ -954,7 +954,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9053885e92c63904c81ce99e16b8854f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 5.0183086
+      value: 4.98
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9053885e92c63904c81ce99e16b8854f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1002,6 +1002,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9053885e92c63904c81ce99e16b8854f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 573899950}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9053885e92c63904c81ce99e16b8854f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 573899951}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9053885e92c63904c81ce99e16b8854f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 573899952}
   m_SourcePrefab: {fileID: 100100000, guid: 9053885e92c63904c81ce99e16b8854f, type: 3}
 --- !u!4 &573899949 stripped
 Transform:
@@ -1030,6 +1036,55 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!65 &573899951
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 451783615}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.6, y: 2.8, z: 1.6}
+  m_Center: {x: 15.8, y: 1.45, z: -8.5}
+--- !u!114 &573899952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 451783615}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e0d0b88574e8ca4bb0055bc4369920a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interactable
+  onInteract:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1263499249}
+        m_TargetAssemblyTypeName: PlayerMovement, Assembly-CSharp
+        m_MethodName: HideIn
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 261105037}
+          m_ObjectArgumentAssemblyTypeName: HidingSpot, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  promptText: 'E: Hide'
 --- !u!1 &652261370
 GameObject:
   m_ObjectHideFlags: 0
@@ -2095,7 +2150,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1243180287
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2434,7 +2489,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1263499248}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 71eab92d81e8a7640b8a9e23d5883d42, type: 3}
   m_Name: 
@@ -2456,6 +2511,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
   playerCamera: {fileID: 547341078}
   promptLabel: {fileID: 1243180288}
+  playerMovement: {fileID: 1263499249}
   interactRange: 3
 --- !u!1001 &1294385232
 PrefabInstance:

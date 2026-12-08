@@ -83,15 +83,6 @@ public class PlayerMovement : MonoBehaviour
 
     void HandleHiding()
     {
-        if (Keyboard.current.eKey.wasPressedThisFrame && hidingSpotsNearby > 0)
-        {
-            isHidden = !isHidden;
-            if (isHidden)
-            {
-                MoveIntoHidingSpot();
-            }
-        }
-
         if (madness != null)
         {
             if (isHidden)
@@ -103,6 +94,18 @@ public class PlayerMovement : MonoBehaviour
                 madness.EndDrain(this);
             }
         }
+    }
+
+    public void HideIn(HidingSpot spot)
+    {
+        currentSpot = spot;
+        isHidden = true;
+        MoveIntoHidingSpot();
+    }
+
+    public void LeaveHiding()
+    {
+        isHidden = false;
     }
 
     void MoveIntoHidingSpot()

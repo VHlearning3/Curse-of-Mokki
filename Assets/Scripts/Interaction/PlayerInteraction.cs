@@ -7,6 +7,7 @@ public class PlayerInteraction : MonoBehaviour
     // ----- References -----
     [SerializeField] private Camera playerCamera;
     [SerializeField] private TMP_Text promptLabel;
+    [SerializeField] private PlayerMovement playerMovement;
 
     // ----- Settings -----
     [SerializeField] private float interactRange = 3f;
@@ -35,8 +36,24 @@ public class PlayerInteraction : MonoBehaviour
         promptLabel.gameObject.SetActive(true);
     }
 
+    void HandleHidden()
+    {
+        ShowPrompt(null);
+
+        if (Keyboard.current.eKey.wasPressedThisFrame)
+        {
+            playerMovement.LeaveHiding();
+        }
+    }
+
     void Update()
     {
+        if (playerMovement.IsHidden)
+        {
+            HandleHidden();
+            return;
+        }
+
         Interactable target = FindTarget();
         ShowPrompt(target);
 
