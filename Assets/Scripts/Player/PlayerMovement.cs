@@ -35,7 +35,9 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float hideDrainMultiplier = 0.3f;
     [SerializeField] private HidingSpot currentSpot;
     private PlayerMadness madness;
-    
+    private Vector3 positionBeforeHiding;
+    private Quaternion rotationBeforeHiding;
+
     public bool IsHidden => isHidden;
 
     // ----- Sounds -----
@@ -98,6 +100,8 @@ public class PlayerMovement : MonoBehaviour
 
     public void HideIn(HidingSpot spot)
     {
+        positionBeforeHiding = transform.position;
+        rotationBeforeHiding = transform.rotation;
         currentSpot = spot;
         isHidden = true;
         MoveIntoHidingSpot();
@@ -106,6 +110,7 @@ public class PlayerMovement : MonoBehaviour
     public void LeaveHiding()
     {
         isHidden = false;
+        SavePointSystem.Teleport(transform, positionBeforeHiding, rotationBeforeHiding);
     }
 
     void MoveIntoHidingSpot()
