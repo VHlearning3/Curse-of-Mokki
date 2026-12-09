@@ -1463,6 +1463,7 @@ GameObject:
   - component: {fileID: 652261372}
   - component: {fileID: 652261371}
   - component: {fileID: 652261374}
+  - component: {fileID: 652261375}
   m_Layer: 0
   m_Name: Cutscene_Closet
   m_TagString: Untagged
@@ -1491,7 +1492,19 @@ MonoBehaviour:
   playOnStart: 0
   onEnded:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 652261375}
+        m_TargetAssemblyTypeName: MadnessHit, Assembly-CSharp
+        m_MethodName: Hit
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onStarted:
     m_PersistentCalls:
       m_Calls:
@@ -1563,6 +1576,19 @@ MonoBehaviour:
   player: {fileID: 1263499249}
   cutscene: {fileID: 652261371}
   cultist: {fileID: 2046115475}
+--- !u!114 &652261375
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 652261370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11a1b10ea0e22da44bd416171d88dfdc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MadnessHit
+  madness: {fileID: 1263499255}
 --- !u!1 &652336393
 GameObject:
   m_ObjectHideFlags: 0
@@ -3590,7 +3616,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2241179971819198079, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
       propertyPath: m_IsActive
