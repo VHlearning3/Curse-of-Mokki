@@ -63,10 +63,12 @@ MonoBehaviour:
   hidingProtects: 0
   hiddenUntilChase: 0
   disappearDelay: 1
+  endStandPoint: {fileID: 0}
   snapToGround: 1
   groundLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  groundColliders: []
   animator: {fileID: 767598120651047719}
   idleState: Idle
   runState: Run
@@ -74,10 +76,13 @@ MonoBehaviour:
   crossFadeSeconds: 0.15
   howlSound: SFX_WolfHowling
   chaseSound: SFX_WolfChase
-  attackSound: 
+  attackSound: SFX_WolfAttack
   howlVolume: 0.8
   chaseVolume: 0.8
   soundFadeOut: 1
+  soundSpatialBlend: 0
+  soundMinDistance: 6
+  soundMaxDistance: 60
   state: 0
   targetPoint: 0
   distanceToPlayer: 0

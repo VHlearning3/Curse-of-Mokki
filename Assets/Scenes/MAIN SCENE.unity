@@ -14,7 +14,7 @@ OcclusionCullingSettings:
 RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
-  m_Fog: 1
+  m_Fog: 0
   m_FogColor: {r: 0.16078432, g: 0.16078432, b: 0.16078432, a: 1}
   m_FogMode: 1
   m_FogDensity: 0.01
@@ -150,6 +150,120 @@ Transform:
   m_Children: []
   m_Father: {fileID: 269238904}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &127225102
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 127225103}
+  - component: {fileID: 127225106}
+  - component: {fileID: 127225105}
+  - component: {fileID: 127225104}
+  m_Layer: 0
+  m_Name: Fores Trees.001 (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &127225103
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 127225102}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.054335944, y: -0.9985218, z: -0.0013316103, w: -0.000052009003}
+  m_LocalPosition: {x: -26.078873, y: -2.44026, z: 8.899977}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 248460692}
+  m_LocalEulerAnglesHint: {x: -0.153, y: 180.002, z: -6.23}
+--- !u!64 &127225104
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 127225102}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -1251540933042971349, guid: 6c26fef0b7a424a44b82a642cb558fc4, type: 3}
+--- !u!23 &127225105
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 127225102}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: e10e91e66aafb6c4292f30b48bc93fe4, type: 2}
+  - {fileID: 2100000, guid: e81025ee24c392144ba0fb90712e2cfe, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &127225106
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 127225102}
+  m_Mesh: {fileID: -1251540933042971349, guid: 6c26fef0b7a424a44b82a642cb558fc4, type: 3}
 --- !u!1 &210388714
 GameObject:
   m_ObjectHideFlags: 0
@@ -211,8 +325,124 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 737020977}
+  - {fileID: 255426061}
+  - {fileID: 127225103}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &255426060
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 255426061}
+  - component: {fileID: 255426064}
+  - component: {fileID: 255426063}
+  - component: {fileID: 255426062}
+  m_Layer: 0
+  m_Name: Fores Trees.001
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &255426061
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 255426060}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.048157606, y: -0.9910744, z: -0.12423916, w: -0.0041256812}
+  m_LocalPosition: {x: -26.182371, y: -0.5792217, z: -15.003786}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 248460692}
+  m_LocalEulerAnglesHint: {x: -14.28, y: 180.224, z: -5.592}
+--- !u!64 &255426062
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 255426060}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -1251540933042971349, guid: 6c26fef0b7a424a44b82a642cb558fc4, type: 3}
+--- !u!23 &255426063
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 255426060}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: e10e91e66aafb6c4292f30b48bc93fe4, type: 2}
+  - {fileID: 2100000, guid: e81025ee24c392144ba0fb90712e2cfe, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &255426064
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 255426060}
+  m_Mesh: {fileID: -1251540933042971349, guid: 6c26fef0b7a424a44b82a642cb558fc4, type: 3}
 --- !u!1001 &265842939
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -638,7 +868,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4eb45456be90adb41bb4b5ac4a3b5ac3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.36
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4eb45456be90adb41bb4b5ac4a3b5ac3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1076,6 +1306,37 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7e712f2f72bee774ca6682aab19458c8, type: 3}
+--- !u!1 &884018038
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 884018039}
+  m_Layer: 0
+  m_Name: CaveMouth
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &884018039
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 884018038}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: -71.48999, y: -3.0500011, z: 45.87001}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1418312266}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &893492779
 GameObject:
   m_ObjectHideFlags: 0
@@ -1335,20 +1596,32 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1922087875}
     - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
-      propertyPath: howlSound
+      propertyPath: caveMouth
       value: 
+      objectReference: {fileID: 884018039}
+    - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
+      propertyPath: howlSound
+      value: SFX_WolfHowling2
       objectReference: {fileID: 0}
     - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
       propertyPath: chaseSound
-      value: 
+      value: SFX_WolfChase
       objectReference: {fileID: 0}
     - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
       propertyPath: chaseSpeed
       value: 4.3
       objectReference: {fileID: 0}
     - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
+      propertyPath: howlVolume
+      value: 0.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
       propertyPath: startDelay
       value: 1.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
+      propertyPath: chaseVolume
+      value: 0.45
       objectReference: {fileID: 0}
     - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
       propertyPath: endStandPoint
@@ -1357,6 +1630,10 @@ PrefabInstance:
     - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
       propertyPath: hiddenUntilChase
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
+      propertyPath: soundSpatialBlend
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
       propertyPath: groundColliders.Array.size
@@ -2106,6 +2383,7 @@ Transform:
   - {fileID: 439235961}
   - {fileID: 2008456835}
   - {fileID: 1620748145}
+  - {fileID: 884018039}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1531414390
@@ -2661,12 +2939,28 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 792324056}
     - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
+      propertyPath: caveMouth
+      value: 
+      objectReference: {fileID: 884018039}
+    - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
+      propertyPath: howlSound
+      value: SFX_WolfHowling1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
+      propertyPath: chaseVolume
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
       propertyPath: endStandPoint
       value: 
       objectReference: {fileID: 439235961}
     - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
       propertyPath: hiddenUntilChase
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
+      propertyPath: soundSpatialBlend
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
       propertyPath: groundColliders.Array.size
@@ -3199,20 +3493,32 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1235329504}
     - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
-      propertyPath: howlSound
+      propertyPath: caveMouth
       value: 
+      objectReference: {fileID: 884018039}
+    - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
+      propertyPath: howlSound
+      value: SFX_WolfHowling3
       objectReference: {fileID: 0}
     - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
       propertyPath: chaseSound
-      value: 
+      value: SFX_WolfChase
       objectReference: {fileID: 0}
     - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
       propertyPath: chaseSpeed
       value: 3.7
       objectReference: {fileID: 0}
     - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
+      propertyPath: howlVolume
+      value: 0.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
       propertyPath: startDelay
       value: 2.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
+      propertyPath: chaseVolume
+      value: 0.45
       objectReference: {fileID: 0}
     - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
       propertyPath: endStandPoint
@@ -3221,6 +3527,10 @@ PrefabInstance:
     - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
       propertyPath: hiddenUntilChase
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
+      propertyPath: soundSpatialBlend
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 3230734840985682781, guid: f035b764ffb454748a78a83e64987dda, type: 3}
       propertyPath: groundColliders.Array.size

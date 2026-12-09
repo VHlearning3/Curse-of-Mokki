@@ -8,6 +8,7 @@ using UnityEngine;
 /// the player (too slow = dead). When the player reaches the end circle the wolf leaves.
 /// Put on the wolf root. Add EnemyMadnessAura for the sanity losing aura.
 /// End Stand Point: when the chase ends the wolf stays at that point (Idle) instead of disappearing.
+/// Cave Mouth: the chase ends when the player goes into the cave, and starts again if they come back out.
 /// Hidden Until Chase: the wolf is invisible and harmless while it waits, and appears (facing the player)
 /// when the chase starts — for wolves that come out of the forest when the player arrives.
 /// </summary>
@@ -58,6 +59,18 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
     [Tooltip("Optional. When the chase ends the wolf runs to this point and stays there (Idle, watching the player, " +
              "no madness aura) instead of disappearing — e.g. in front of the cave mouth. Empty = disappears.")]
     [SerializeField] Transform endStandPoint;
+    [Tooltip("Optional. The cave mouth: an object at the opening whose blue Z arrow points OUT of the cave. If set, the " +
+             "chase ends only when the player goes into the cave (instead of the end circle), and guarding wolves attack " +
+             "again when the player comes back out.")]
+    [SerializeField] Transform caveMouth;
+    [Tooltip("How far (metres) the player must be inside the mouth for the chase to end.")]
+    [SerializeField, Min(0f)] float caveEnterDepth = 0.5f;
+    [Tooltip("How far (metres) the player must step out of the mouth before guarding wolves attack again.")]
+    [SerializeField, Min(0f)] float caveExitDistance = 1f;
+    [Tooltip("Half the width of the cave opening (metres): sideways further than this counts as outside the cave.")]
+    [SerializeField, Min(0.5f)] float caveHalfWidth = 6f;
+    [Tooltip("Seconds before guarding wolves react when the player comes out.")]
+    [SerializeField, Min(0f)] float reactDelay = 0.4f;
 
     [Header("Ground")]
     [SerializeField] bool snapToGround = true;
@@ -79,11 +92,18 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
     [Tooltip("Loops while the wolf chases (SFX_WolfChase = growling). Fades out when the chase ends.")]
     [SerializeField] string chaseSound = "SFX_WolfChase";
     [Tooltip("Short sound when the wolf catches the player (through AudioManager).")]
-    [SerializeField] string attackSound = "";
+    [SerializeField] string attackSound = "SFX_WolfAttack";
     [SerializeField, Range(0f, 1f)] float howlVolume = 0.8f;
     [SerializeField, Range(0f, 1f)] float chaseVolume = 0.8f;
     [Tooltip("Seconds for the howl and growl to fade out when the chase ends, the player dies or respawns.")]
     [SerializeField, Min(0f)] float soundFadeOut = 1f;
+    [Tooltip("0 = howl and growl sound the same everywhere (2D). 1 = they come from the wolf (3D: you hear the direction " +
+             "and they get quieter further away). Useful with several wolves.")]
+    [SerializeField, Range(0f, 1f)] float soundSpatialBlend = 0f;
+    [Tooltip("3D sound: full volume within this distance (metres).")]
+    [SerializeField, Min(0.1f)] float soundMinDistance = 6f;
+    [Tooltip("3D sound: silent beyond this distance (metres).")]
+    [SerializeField, Min(1f)] float soundMaxDistance = 60f;
 
     [Header("Debug (live values)")]
     [SerializeField] State state;
@@ -198,6 +218,15 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
                 break;
 
             case State.Guarding:
+                if (caveMouth != null && !PlayerInCave(-caveExitDistance))
+                {
+                    // The player came back out of the cave: chase again.
+                    state = State.Chasing;
+                    timer = reactDelay;
+                    chaseSoundPlayed = false;
+                    if (aura != null) aura.AuraEnabled = auraOnByDefault;
+                    break;
+                }
                 if (MoveTowards(endStandPoint.position, chaseSpeed, dt))
                 {
                     PlayAnim(idleState);
@@ -229,7 +258,8 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
 
     bool CheckEnd()
     {
-        if (!path.IsInEnd(player.position)) return false;
+        bool ended = caveMouth != null ? PlayerInCave(caveEnterDepth) : path.IsInEnd(player.position);
+        if (!ended) return false;
         StopSounds(false);
         if (endStandPoint != null)
         {
@@ -245,6 +275,16 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
         }
         OnChaseEnded?.Invoke();
         return true;
+    }
+
+    /// <summary>True when the player is at least <paramref name="depth"/> metres inside the cave mouth
+    /// (negative = may still be that far outside), within the opening's width and height.</summary>
+    bool PlayerInCave(float depth)
+    {
+        Vector3 d = player.position - caveMouth.position;
+        float inside = -Vector3.Dot(d, caveMouth.forward);
+        float side = Mathf.Abs(Vector3.Dot(d, caveMouth.right));
+        return inside > depth && side < caveHalfWidth && Mathf.Abs(d.y) < 4f;
     }
 
     /// <summary>Shows or hides the wolf's model; the madness aura only works while it is shown.</summary>
@@ -354,7 +394,7 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
         return true;
     }
 
-    // --- Long sounds (howl, growl): own 2D AudioSources so they can loop and stop ---
+    // --- Long sounds (howl, growl): own AudioSources so they can loop and stop (2D or 3D, see Sound Spatial Blend) ---
 
     void StartLoop(ref AudioSource source, string sound, bool loop, ref float level, ref bool fading)
     {
@@ -365,8 +405,12 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
         {
             source = gameObject.AddComponent<AudioSource>();
             source.playOnAwake = false;
-            source.spatialBlend = 0f;
         }
+        source.spatialBlend = soundSpatialBlend;
+        source.rolloffMode = AudioRolloffMode.Linear;
+        source.minDistance = soundMinDistance;
+        source.maxDistance = Mathf.Max(soundMinDistance + 0.1f, soundMaxDistance);
+        source.dopplerLevel = 0f;
         source.clip = clip;
         source.loop = loop;
         level = 1f;
