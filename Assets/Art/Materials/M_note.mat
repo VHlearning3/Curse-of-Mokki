@@ -93,7 +93,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Texture:
-        m_Texture: {fileID: 2800000, guid: 5cb6c82e292aef24186b3db271510257, type: 3}
+        m_Texture: {fileID: 2800000, guid: c8a25cc6a1ff4544b8b35f2ad7ba43df, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - unity_Lightmaps:
