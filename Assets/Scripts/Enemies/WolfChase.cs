@@ -7,10 +7,13 @@ using UnityEngine;
 /// along the route. If it gets close to the player it lunges straight at them; reaching them kills
 /// the player (too slow = dead). When the player reaches the end circle the wolf leaves.
 /// Put on the wolf root. Add EnemyMadnessAura for the sanity losing aura.
+/// End Stand Point: when the chase ends the wolf stays at that point (Idle) instead of disappearing.
+/// Hidden Until Chase: the wolf is invisible and harmless while it waits, and appears (facing the player)
+/// when the chase starts — for wolves that come out of the forest when the player arrives.
 /// </summary>
 public class WolfChase : MonoBehaviour, IRespawnResettable
 {
-    public enum State { Waiting, Chasing, Lunging, Done }
+    public enum State { Waiting, Chasing, Lunging, Done, Guarding }
 
     [Tooltip("Leave empty to find the player automatically.")]
     [SerializeField] PlayerMadness playerMadness;
@@ -36,18 +39,32 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
     [SerializeField, Min(0f)] float lungeSpeed = 9f;
     [Tooltip("Distance at which the wolf catches the player (m).")]
     [SerializeField, Min(0.1f)] float killDistance = 1.3f;
-    [Tooltip("On = the wolf always kills when it catches the player. Off = a normal hit (kills only in the madness danger zone).")]
-    [SerializeField] bool alwaysKill = true;
+    [Tooltip("On = the wolf always kills when it catches the player. Off = a bite adds madness (kills only in the madness danger zone).")]
+    [SerializeField] bool alwaysKill = false;
+    [Tooltip("Madness added by a bite that doesn't kill (Always Kill off). A bite in the madness danger zone kills.")]
+    [SerializeField, Min(0f)] float biteMadness = 25f;
+    [Tooltip("Seconds the wolf stays back after a bite that didn't kill, before it chases again.")]
+    [SerializeField, Min(0f)] float biteCooldown = 2.5f;
     [Tooltip("On = a hidden player is safe. GDD: the wolf forces the player forward, so off by default.")]
     [SerializeField] bool hidingProtects = false;
+
+    [Header("Appearing")]
+    [Tooltip("On = the wolf is invisible and harmless (no madness aura) while it waits, and appears when the chase starts.")]
+    [SerializeField] bool hiddenUntilChase = false;
 
     [Header("End")]
     [Tooltip("Seconds after the player reaches the end circle before the wolf disappears.")]
     [SerializeField, Min(0f)] float disappearDelay = 1f;
+    [Tooltip("Optional. When the chase ends the wolf runs to this point and stays there (Idle, watching the player, " +
+             "no madness aura) instead of disappearing — e.g. in front of the cave mouth. Empty = disappears.")]
+    [SerializeField] Transform endStandPoint;
 
     [Header("Ground")]
     [SerializeField] bool snapToGround = true;
     [SerializeField] LayerMask groundLayers = ~0;
+    [Tooltip("Optional. If set, the wolf only stands on these colliders (e.g. ForestGround and the cave hill), so it " +
+             "can't climb trees or rocks. Empty = any collider in Ground Layers.")]
+    [SerializeField] Collider[] groundColliders;
 
     [Header("Animation (Animator state names, optional)")]
     [SerializeField] Animator animator;
@@ -89,8 +106,17 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
     float howlLevel, chaseLevel;      // 0..1 fade multipliers
     bool howlFading, chaseFading;
     bool soundsPaused;
+    Renderer[] renderers;
+    EnemyMadnessAura aura;
+    bool auraOnByDefault;
 
-    void Awake() => SavePointSystem.Register(this);
+    void Awake()
+    {
+        SavePointSystem.Register(this);
+        renderers = GetComponentsInChildren<Renderer>(true);
+        aura = GetComponent<EnemyMadnessAura>();
+        auraOnByDefault = aura != null && aura.AuraEnabled;
+    }
 
     void OnDestroy() => SavePointSystem.Unregister(this);
 
@@ -111,6 +137,7 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
             if (path.Count > 1) Face(path.GetPoint(1) - transform.position, 1000f);
         }
         PlayAnim(idleState);
+        ShowModel(!hiddenUntilChase);
     }
 
     void Start()
@@ -131,6 +158,7 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
         state = State.Waiting;
         targetPoint = 1;
         PlayAnim(idleState);
+        if (hiddenUntilChase) ShowModel(false);
     }
 
     void Update()
@@ -169,6 +197,14 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
                 if (FlatDistance(player.position) <= killDistance) Catch();
                 break;
 
+            case State.Guarding:
+                if (MoveTowards(endStandPoint.position, chaseSpeed, dt))
+                {
+                    PlayAnim(idleState);
+                    Face(player.position - transform.position, dt);
+                }
+                break;
+
             case State.Done:
                 if (timer > 0f)
                 {
@@ -185,6 +221,8 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
         if (state != State.Waiting) return;
         state = State.Chasing;
         timer = startDelay;
+        ShowModel(true);
+        if (player != null) Face(player.position - transform.position, 1000f);
         StartLoop(ref howlSource, howlSound, false, ref howlLevel, ref howlFading);
         OnChaseStarted?.Invoke();
     }
@@ -192,12 +230,29 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
     bool CheckEnd()
     {
         if (!path.IsInEnd(player.position)) return false;
-        state = State.Done;
-        timer = Mathf.Max(0.01f, disappearDelay);
-        PlayAnim(idleState);
         StopSounds(false);
+        if (endStandPoint != null)
+        {
+            // Stay at the stand point (e.g. the cave mouth), harmless.
+            state = State.Guarding;
+            if (aura != null) aura.AuraEnabled = false;
+        }
+        else
+        {
+            state = State.Done;
+            timer = Mathf.Max(0.01f, disappearDelay);
+            PlayAnim(idleState);
+        }
         OnChaseEnded?.Invoke();
         return true;
+    }
+
+    /// <summary>Shows or hides the wolf's model; the madness aura only works while it is shown.</summary>
+    void ShowModel(bool show)
+    {
+        if (renderers != null)
+            foreach (var r in renderers) if (r != null) r.enabled = show;
+        if (aura != null) aura.AuraEnabled = show && auraOnByDefault;
     }
 
     bool CanTouchPlayer() => !(hidingProtects && movement != null && movement.IsHidden);
@@ -215,14 +270,21 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
 
     void Catch()
     {
-        state = State.Done;
-        timer = 0f;
         PlayAnim(attackState);
         Play(attackSound);
-        StopSounds(false);
         if (alwaysKill) madness.SetMadness(100f);
-        madness.TakeHit();
+        bool killed = madness.TakeHit(biteMadness);
         OnCaughtPlayer?.Invoke();
+        if (killed)
+        {
+            state = State.Done;
+            timer = 0f;
+            StopSounds(false);
+            return;
+        }
+        // Bitten but alive: stay back for a moment, then keep chasing.
+        state = State.Chasing;
+        timer = biteCooldown;
     }
 
     /// <summary>Moves on the ground towards a point. True when it is reached.</summary>
@@ -249,13 +311,25 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
 
     void SnapToGround()
     {
+        // Looks from 2 m above the wolf down to 60 m below, so it follows slopes up and drops of any height.
         Vector3 from = transform.position + Vector3.up * 2f;
-        var hits = Physics.RaycastAll(from, Vector3.down, 6f, groundLayers, QueryTriggerInteraction.Ignore);
+        const float length = 62f;
         float best = float.MaxValue;
-        foreach (var hit in hits)
+        if (groundColliders != null && groundColliders.Length > 0)
         {
-            if (hit.transform.IsChildOf(transform) || (player != null && hit.transform.IsChildOf(player))) continue;
-            if (hit.distance < best) best = hit.distance;
+            var ray = new Ray(from, Vector3.down);
+            foreach (var c in groundColliders)
+                if (c != null && c.enabled && c.gameObject.activeInHierarchy && c.Raycast(ray, out var hit, length) && hit.distance < best)
+                    best = hit.distance;
+        }
+        else
+        {
+            var hits = Physics.RaycastAll(from, Vector3.down, length, groundLayers, QueryTriggerInteraction.Ignore);
+            foreach (var hit in hits)
+            {
+                if (hit.transform.IsChildOf(transform) || (player != null && hit.transform.IsChildOf(player))) continue;
+                if (hit.distance < best) best = hit.distance;
+            }
         }
         if (best < float.MaxValue) transform.position = from + Vector3.down * best;
     }
