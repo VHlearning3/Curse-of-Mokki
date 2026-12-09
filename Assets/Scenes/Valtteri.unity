@@ -124,6 +124,87 @@ SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: -5482733386333829992, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
   m_PrefabInstance: {fileID: 1658411964}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &337229455
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: d286846c96163b74fa19c0e431a03c7f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d286846c96163b74fa19c0e431a03c7f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d286846c96163b74fa19c0e431a03c7f, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d286846c96163b74fa19c0e431a03c7f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 24.224
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d286846c96163b74fa19c0e431a03c7f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.269
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d286846c96163b74fa19c0e431a03c7f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -40.943
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d286846c96163b74fa19c0e431a03c7f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d286846c96163b74fa19c0e431a03c7f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d286846c96163b74fa19c0e431a03c7f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d286846c96163b74fa19c0e431a03c7f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d286846c96163b74fa19c0e431a03c7f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d286846c96163b74fa19c0e431a03c7f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d286846c96163b74fa19c0e431a03c7f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d286846c96163b74fa19c0e431a03c7f, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: d286846c96163b74fa19c0e431a03c7f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 86143c79daa675545afd00b4f70e25ee, type: 2}
+    - target: {fileID: 919132149155446097, guid: d286846c96163b74fa19c0e431a03c7f, type: 3}
+      propertyPath: m_Name
+      value: key
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d286846c96163b74fa19c0e431a03c7f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d286846c96163b74fa19c0e431a03c7f, type: 3}
 --- !u!1001 &472641361
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15804,3 +15885,4 @@ SceneRoots:
   - {fileID: 8260369095494414961}
   - {fileID: 6397831098142319211}
   - {fileID: 688252709}
+  - {fileID: 337229455}
