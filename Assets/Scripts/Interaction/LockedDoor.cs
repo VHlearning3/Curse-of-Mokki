@@ -12,7 +12,7 @@ public class LockedDoor : MonoBehaviour
 
     // ----- Settings -----
     [SerializeField] private string lockedSound = "SFX_InteractionLock1";
-    [SerializeField] private string interactionSound = "SFX_InteractionDoor";
+    [SerializeField] private string openSound = "SFX_InteractionDoor";
 
     public void TryOpen()
     {
@@ -21,7 +21,7 @@ public class LockedDoor : MonoBehaviour
             AudioManager.Instance.PlaySFX(lockedSound);
             return;
         }
-        AudioManager.Instance.PlaySFX(interactionSound);
+        AudioManager.Instance.PlaySFX(openSound);
         onOpened.Invoke();
     }
 }

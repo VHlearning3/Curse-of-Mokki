@@ -6,6 +6,9 @@ public class ItemPickup : MonoBehaviour
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private ItemData item;
 
+    // ----- Settings -----
+    [SerializeField] private string pickupSound = "";
+
     void Awake()
     {
         if (inventory == null)
@@ -21,6 +24,10 @@ public class ItemPickup : MonoBehaviour
         if (added > 0)
         {
             gameObject.SetActive(false);
+            if (AudioManager.Instance.HasClip(pickupSound))
+            {
+                AudioManager.Instance.PlaySFX(pickupSound);
+            }
         }
     }
 }
