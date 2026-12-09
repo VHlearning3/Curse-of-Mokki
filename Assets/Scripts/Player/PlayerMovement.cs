@@ -43,6 +43,8 @@ public class PlayerMovement : MonoBehaviour
     [Header("Footsteps")]
     [SerializeField] private float stepDistance = 2f;
     [SerializeField] private float sneakStepVolume = 0.4f;
+    [SerializeField, Range(0f, 1f)] private float walkStepVolume = 1f;
+    [SerializeField, Range(0f, 1f)] private float runStepVolume = 1f;
     [SerializeField] private float stepPitchVariation = 0.12f;
     [SerializeField] private float stepVolumeVariation = 0.25f;
     [SerializeField] private float stepRhythmVariation = 0.15f;
@@ -186,6 +188,13 @@ public class PlayerMovement : MonoBehaviour
         return flatVelocity.magnitude;
     }
 
+    float GetStepVolume(bool isRunning)
+    {
+        if (isCrouching) { return sneakStepVolume; }
+        if (isRunning) { return runStepVolume; }
+        return walkStepVolume;
+    }
+
     void HandleFootsteps()
     {
         if (isHidden)
@@ -198,19 +207,10 @@ public class PlayerMovement : MonoBehaviour
         if (stepProgress > stepDistance)
         {
             stepProgress = Random.Range(0f, stepRhythmVariation) * stepDistance;
-            float stepVolume;
-            if (isCrouching)
-            {
-                stepVolume = sneakStepVolume;
-            }
-            else
-            {
-                stepVolume = 1f;
-            }
-
             string surface = GetGroundSurface();
             string stepSound = "SFX_Walk" + surface;
             bool isRunning = moveSpeed > (walkSpeed + sprintSpeed) / 2f;
+            float stepVolume = GetStepVolume(isRunning);
             if (isRunning && AudioManager.Instance.HasClip("SFX_Run" + surface))
             {
                 stepSound = "SFX_Run" + surface;
