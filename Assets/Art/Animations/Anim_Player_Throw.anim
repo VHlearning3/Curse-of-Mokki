@@ -8938,7 +8938,7 @@ AnimationClip:
   m_HasMotionFloatCurves: 0
   m_Events:
   - time: 0.4
-    functionName: 
+    functionName: ReleaseStone
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
