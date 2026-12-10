@@ -67,6 +67,12 @@ public class LanternLight : MonoBehaviour
     [Tooltip("How much the glass glow brightens and dims with the flicker.")]
     [SerializeField, Range(0f, 1f)] float glassGlow = 0.55f;
 
+    [Header("Things right next to the lantern")]
+    [Tooltip("Renderers so close to the light that they would glow (the hand holding the lantern). They get a dimmer lantern light.")]
+    [SerializeField] Renderer[] dimRenderers;
+    [Tooltip("Lantern light on the renderers above (0 = none, 1 = full).")]
+    [SerializeField, Range(0f, 1f)] float dimRendererLight = 0.3f;
+
     [Header("Debug (live)")]
     [SerializeField] bool isOn;
     [SerializeField] bool isLit;
@@ -81,6 +87,8 @@ public class LanternLight : MonoBehaviour
     bool glowShown;
     Vector3 flameBaseScale;
     MaterialPropertyBlock block;
+    MaterialPropertyBlock dimBlock;
+    bool flameIsParticles;
     static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
 
     /// <summary>Lantern switched on by the player (it also needs to be carried to light).</summary>
@@ -94,9 +102,15 @@ public class LanternLight : MonoBehaviour
         isOn = startOn;
         seed = Random.value * 100f;
         block = new MaterialPropertyBlock();
+        dimBlock = new MaterialPropertyBlock();
         if (glassRenderer != null && glassMaterialIndex < glassRenderer.sharedMaterials.Length)
             glassOffMaterial = glassRenderer.sharedMaterials[glassMaterialIndex];
-        if (flame != null) { flameBaseScale = flame.transform.localScale; flame.enabled = false; }
+        if (flame != null)
+        {
+            flameIsParticles = flame is ParticleSystemRenderer;
+            flameBaseScale = flame.transform.localScale;
+            flame.enabled = false;
+        }
         if (addPointLight)
         {
             var go = new GameObject("LanternPointLight");
@@ -137,6 +151,7 @@ public class LanternLight : MonoBehaviour
         Shader.SetGlobalVector(PositionId, new Vector4(pos.x, pos.y, pos.z, 1f));
         Shader.SetGlobalVector(ColorId, new Vector4(c.r, c.g, c.b, 1f));
         Shader.SetGlobalVector(ParamsId, new Vector4(range, falloff, bands, wrap));
+        DimNearRenderers(c);
 
         if (pointLight != null)
         {
@@ -167,7 +182,8 @@ public class LanternLight : MonoBehaviour
         }
         if (!on) return;
 
-        if (flame != null)
+        // A particle flame (e.g. flamelyhty) animates itself; only the old mesh flame is tinted and stretched here.
+        if (flame != null && !flameIsParticles)
         {
             block.SetColor(BaseColorId, flameColor * (flameBrightness * flicker));
             flame.SetPropertyBlock(block);
@@ -180,6 +196,20 @@ public class LanternLight : MonoBehaviour
             block.SetColor(BaseColorId, new Color(g.r * k, g.g * k, g.b * k, g.a));
             glassRenderer.SetPropertyBlock(block, glassMaterialIndex);
             block.Clear();
+        }
+    }
+
+    /// <summary>The hand holding the lantern is a few centimetres from the light; give it a dimmer copy so it doesn't glow.</summary>
+    void DimNearRenderers(Color lit)
+    {
+        if (dimRenderers == null) return;
+        Color dim = lit * dimRendererLight;
+        foreach (var r in dimRenderers)
+        {
+            if (r == null) continue;
+            r.GetPropertyBlock(dimBlock);
+            dimBlock.SetVector(ColorId, new Vector4(dim.r, dim.g, dim.b, 1f));
+            r.SetPropertyBlock(dimBlock);
         }
     }
 

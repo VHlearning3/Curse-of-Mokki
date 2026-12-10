@@ -101,6 +101,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6381899164212203865}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8057855927369520343}
   m_SourcePrefab: {fileID: 100100000, guid: 6b6edb547738d964ba6c2c4ea9efde45, type: 3}
 --- !u!1 &7688253620266007382 stripped
 GameObject:
@@ -152,12 +155,19 @@ MonoBehaviour:
   viewDistance: 15
   viewAngle: 120
   noticeDistance: 2.5
+  sneakDetectionMultiplier: 0.5
+  sneakUselessWhenInsane: 1
   eyeHeight: 1.6
   sightBlockers:
     serializedVersion: 2
     m_Bits: 4294967295
   loseSightSeconds: 3
   searchSeconds: 3
+  hearsNoises: 1
+  hearingMultiplier: 1
+  investigateSpeed: 2.2
+  investigateAnimSpeed: 1.4
+  investigateSeconds: 4
   chaseSpeed: 3.5
   attackRange: 1.6
   attackWindup: 0.45
@@ -173,6 +183,8 @@ MonoBehaviour:
   idleState: Idle
   walkState: Walk
   attackState: Attack
+  runState: Run
+  runAnimSpeed: 1
   walkAnimSpeed: 1
   chaseAnimSpeed: 2
   crossFadeSeconds: 0.2
@@ -198,3 +210,27 @@ MonoBehaviour:
   centreHeight: 1.2
   gizmoColor: {r: 0.6, g: 0, b: 0.8, a: 0.8}
   playerInside: 0
+--- !u!114 &8057855927369520343
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7688253620266007382}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8dde2330727d0e046ace5708408d1510, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CultistSounds
+  mouthSound: SFX_Enemy
+  mouthEvery: {x: 12, y: 22}
+  mouthVolume: 1
+  walkSound: SFX_WalkEnemy
+  chaseSound: SFX_RunEnemy
+  walkEvery: 1.2
+  chaseEvery: 1.2
+  stepVolume: 0.8
+  attackSound: SFX_EnemyAttack
+  attackVolume: 1
+  hearDistance: 30
+  moveThreshold: 0.2

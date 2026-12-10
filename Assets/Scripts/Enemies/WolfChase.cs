@@ -61,6 +61,8 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
     [Tooltip("Optional. When the chase ends the wolf runs to this point and stays there (Idle, watching the player, " +
              "no madness aura) instead of disappearing — e.g. in front of the cave mouth. Empty = disappears.")]
     [SerializeField] Transform endStandPoint;
+    [Tooltip("Hold At Stand Point (cave cutscene): a wolf farther than this from its End Stand Point is put there at once instead of running.")]
+    [SerializeField, Min(0f)] float holdTeleportDistance = 25f;
     [Tooltip("Optional. The cave mouth: an object at the opening whose blue Z arrow points OUT of the cave. If set, the " +
              "chase ends only when the player goes into the cave (instead of the end circle), and guarding wolves attack " +
              "again when the player comes back out.")]
@@ -128,6 +130,7 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
     float timer;
     int currentAnim;
     bool chaseSoundPlayed;
+    bool holding;
     bool howlStarted;
     float howlWarningTimer = -1f;
     AudioSource howlSource;
@@ -153,6 +156,7 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
     public void ResetForRespawn()
     {
         if (!gameObject.activeSelf) gameObject.SetActive(true);
+        holding = false;
         state = State.Waiting;
         targetPoint = 1;
         timer = 0f;
@@ -237,6 +241,17 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
                 break;
 
             case State.Guarding:
+                if (holding)
+                {
+                    // Stays at the cave mouth for good (cave cutscene), whatever the player does.
+                    if (MoveTowards(endStandPoint.position, chaseSpeed, dt))
+                    {
+                        PlayAnim(idleState);
+                        Vector3 look = caveMouth != null ? caveMouth.position - transform.position : -transform.forward;
+                        if (look.sqrMagnitude > 0.01f) Face(look, dt);
+                    }
+                    break;
+                }
                 if (caveMouth != null && !PlayerInCave(-caveExitDistance))
                 {
                     // The player came back out of the cave: chase again.
@@ -260,6 +275,34 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
                     if (timer <= 0f && !madness.IsDead) gameObject.SetActive(false);
                 }
                 break;
+        }
+    }
+
+    /// <summary>
+    /// Ends the chase for good: the wolf goes to its End Stand Point and stays there looking into the cave,
+    /// even when the player leaves (call it from the cave cutscene). A save point respawn starts it over.
+    /// Without an End Stand Point the wolf just disappears.
+    /// </summary>
+    public void HoldAtStandPoint()
+    {
+        if (!gameObject.activeSelf) gameObject.SetActive(true);
+        StopSounds(false);
+        if (endStandPoint == null)
+        {
+            state = State.Done;
+            timer = 0.01f;
+            return;
+        }
+        bool wasWaiting = state == State.Waiting;
+        holding = true;
+        state = State.Guarding;
+        ShowModel(true);
+        if (aura != null) aura.AuraEnabled = false;
+        if (wasWaiting || FlatDistance(endStandPoint.position) > holdTeleportDistance)
+        {
+            // Too far to run there in a cutscene: put it there.
+            transform.position = endStandPoint.position;
+            if (snapToGround) SnapToGround();
         }
     }
 

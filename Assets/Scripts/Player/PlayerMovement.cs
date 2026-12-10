@@ -230,7 +230,7 @@ public class PlayerMovement : MonoBehaviour
         bool groundBelow = Physics.Raycast(transform.position, Vector3.down, out hit, standColliderHeight / 2f + 0.5f, ~0, QueryTriggerInteraction.Ignore);
         if (groundBelow && hit.collider.CompareTag("Floor"))
         {
-            return "Floor";
+            return "Cottage";
         }
         if (groundBelow && hit.collider.CompareTag("Cave"))
         {
