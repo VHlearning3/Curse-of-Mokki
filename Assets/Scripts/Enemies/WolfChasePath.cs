@@ -56,6 +56,8 @@ public class WolfChasePath : MonoBehaviour
     public float EndRadius => endRadius;
 
     public bool IsInStart(Vector3 p) => FlatDistance(p, StartPosition) <= startRadius;
+    /// <summary>How far (metres, flat) the point is from the edge of the start circle. 0 = inside.</summary>
+    public float DistanceToStart(Vector3 p) => Mathf.Max(0f, FlatDistance(p, StartPosition) - startRadius);
     public bool IsInEnd(Vector3 p) => FlatDistance(p, EndPosition) <= endRadius;
 
     static float FlatDistance(Vector3 a, Vector3 b)

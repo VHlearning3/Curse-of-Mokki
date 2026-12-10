@@ -11,6 +11,8 @@ using UnityEngine;
 /// Cave Mouth: the chase ends when the player goes into the cave, and starts again if they come back out.
 /// Hidden Until Chase: the wolf is invisible and harmless while it waits, and appears (facing the player)
 /// when the chase starts — for wolves that come out of the forest when the player arrives.
+/// Howl Warning Distance: the wolf already howls (from where it waits) when the player gets this close to the
+/// start circle, before the chase starts.
 /// </summary>
 public class WolfChase : MonoBehaviour, IRespawnResettable
 {
@@ -87,8 +89,13 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
     [SerializeField, Min(0f)] float crossFadeSeconds = 0.15f;
 
     [Header("Sounds (names in Assets/Audio/Resources, empty = none). GDD: SFX_WolfHowling, SFX_WolfChase, SFX_WolfAttack")]
-    [Tooltip("Plays when the chase starts (SFX_WolfHowling picks one of SFX_WolfHowling1…3). Fades out when the chase ends.")]
+    [Tooltip("Plays before / when the chase starts (SFX_WolfHowling picks one of SFX_WolfHowling1…3). Fades out when the chase ends.")]
     [SerializeField] string howlSound = "SFX_WolfHowling";
+    [Tooltip("The wolf howls already when the player is this close (metres) to the start circle, before the chase. " +
+             "0 = it howls only when the chase starts.")]
+    [SerializeField, Min(0f)] float howlWarningDistance = 45f;
+    [Tooltip("Random wait (seconds, between X and Y) before that early howl, so several wolves don't howl at the same moment.")]
+    [SerializeField] Vector2 howlWarningDelay = new Vector2(0f, 1.5f);
     [Tooltip("Loops while the wolf chases (SFX_WolfChase = growling). Fades out when the chase ends.")]
     [SerializeField] string chaseSound = "SFX_WolfChase";
     [Tooltip("Short sound when the wolf catches the player (through AudioManager).")]
@@ -121,6 +128,8 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
     float timer;
     int currentAnim;
     bool chaseSoundPlayed;
+    bool howlStarted;
+    float howlWarningTimer = -1f;
     AudioSource howlSource;
     AudioSource chaseSource;
     float howlLevel, chaseLevel;      // 0..1 fade multipliers
@@ -148,6 +157,8 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
         targetPoint = 1;
         timer = 0f;
         chaseSoundPlayed = false;
+        howlStarted = false;
+        howlWarningTimer = -1f;
         StopSounds(immediately: true);
         currentAnim = 0;
         if (path != null && path.Count > 0)
@@ -196,7 +207,15 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
         switch (state)
         {
             case State.Waiting:
-                if (path.IsInStart(player.position)) BeginChase();
+                if (path.IsInStart(player.position)) { BeginChase(); break; }
+                if (!howlStarted && howlWarningDistance > 0f && path.DistanceToStart(player.position) <= howlWarningDistance)
+                {
+                    // Early howl from where the wolf waits (heard from its direction if Sound Spatial Blend > 0).
+                    if (howlWarningTimer < 0f)
+                        howlWarningTimer = UnityEngine.Random.Range(Mathf.Min(howlWarningDelay.x, howlWarningDelay.y), Mathf.Max(howlWarningDelay.x, howlWarningDelay.y));
+                    howlWarningTimer -= dt;
+                    if (howlWarningTimer <= 0f) StartHowl();
+                }
                 break;
 
             case State.Chasing:
@@ -252,8 +271,14 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
         timer = startDelay;
         ShowModel(true);
         if (player != null) Face(player.position - transform.position, 1000f);
-        StartLoop(ref howlSource, howlSound, false, ref howlLevel, ref howlFading);
+        if (!howlStarted) StartHowl(); // keeps the early howl going if it already started
         OnChaseStarted?.Invoke();
+    }
+
+    void StartHowl()
+    {
+        howlStarted = true;
+        StartLoop(ref howlSource, howlSound, false, ref howlLevel, ref howlFading);
     }
 
     bool CheckEnd()
@@ -413,6 +438,7 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
         source.dopplerLevel = 0f;
         source.clip = clip;
         source.loop = loop;
+        source.pitch = SoundSettings.Pitch(clip) * (1f + UnityEngine.Random.Range(-1f, 1f) * SoundSettings.RandomPitch(clip, 0f));
         level = 1f;
         fading = false;
         source.volume = 0f;
@@ -442,9 +468,12 @@ public class WolfChase : MonoBehaviour, IRespawnResettable
         if (menu) return;
         float step = soundFadeOut > 0f ? dt / soundFadeOut : 1f;
         float sfx = GameSettings.EffectiveSfxVolume;
-        Fade(howlSource, ref howlLevel, howlFading, howlVolume * sfx, step);
-        Fade(chaseSource, ref chaseLevel, chaseFading, chaseVolume * sfx, step);
+        Fade(howlSource, ref howlLevel, howlFading, howlVolume * sfx * FileVolume(howlSource), step);
+        Fade(chaseSource, ref chaseLevel, chaseFading, chaseVolume * sfx * FileVolume(chaseSource), step);
     }
+
+    /// <summary>Volume of the sound file from SoundSettings (Assets/Audio/Resources/SoundSettings).</summary>
+    static float FileVolume(AudioSource source) => source != null ? SoundSettings.Volume(source.clip) : 1f;
 
     static void Fade(AudioSource source, ref float level, bool fading, float volume, float step)
     {

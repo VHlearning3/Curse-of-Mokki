@@ -249,6 +249,8 @@ MonoBehaviour:
   currentSpot: {fileID: 0}
   stepDistance: 2
   sneakStepVolume: 0.4
+  walkStepVolume: 1
+  runStepVolume: 1
   stepPitchVariation: 0.12
   stepVolumeVariation: 0.25
   stepRhythmVariation: 0.15
@@ -476,8 +478,8 @@ MonoBehaviour:
   whisperMaxVolume: 0.7
   heartbeatClip: {fileID: 8300000, guid: 0f842da6d83ac4e4cbd5d864df27145e, type: 3}
   heartbeatEnabled: 1
-  heartbeatStartPercent: 80
-  heartbeatVolume: {x: 0.4, y: 1}
+  heartbeatStartPercent: 70
+  heartbeatVolume: {x: 0.6, y: 1}
   heartbeatSpeed: {x: 1, y: 1.4}
   fadeSpeed: 1.5
   whisperVolumeNow: 0
@@ -518,7 +520,7 @@ MonoBehaviour:
   hand: {fileID: 1067982710518576064}
   throwSpeed: 15
   spawnDistance: 0.8
-  throwSound: SFX_StoneThrow
+  throwSound: 
 --- !u!114 &992548284592620587
 MonoBehaviour:
   m_ObjectHideFlags: 0
