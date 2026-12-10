@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 5343153001929453929}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -389.40042, y: 0, z: -28.45452}
+  m_LocalPosition: {x: -378.41, y: 0, z: -28.45452}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -106,7 +106,7 @@ ParticleSystem:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-  moveWithTransform: 0
+  moveWithTransform: 1
   moveWithCustomTransform: {fileID: 0}
   scalingMode: 1
   randomSeed: 0
@@ -870,7 +870,7 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 2
+      scalar: 4
       minScalar: 10
       maxCurve:
         serializedVersion: 2
@@ -1398,18 +1398,18 @@ ParticleSystem:
         key6: {r: 0, g: 0, b: 0, a: 0}
         key7: {r: 0, g: 0, b: 0, a: 0}
         ctime0: 0
-        ctime1: 8674
-        ctime2: 27371
-        ctime3: 37586
-        ctime4: 61487
+        ctime1: 5012
+        ctime2: 13493
+        ctime3: 25443
+        ctime4: 57054
         ctime5: 65535
         ctime6: 65535
         ctime7: 0
         atime0: 0
         atime1: 5975
-        atime2: 26600
-        atime3: 36815
-        atime4: 59945
+        atime2: 13107
+        atime3: 25250
+        atime4: 52043
         atime5: 65535
         atime6: 65535
         atime7: 0
