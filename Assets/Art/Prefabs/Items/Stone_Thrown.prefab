@@ -83,6 +83,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c42b58dbfe434f141985960cff2fa814, type: 3}
       insertIndex: -1
       addedObject: {fileID: 793144513278747857}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c42b58dbfe434f141985960cff2fa814, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 80179020695084507}
   m_SourcePrefab: {fileID: 100100000, guid: c42b58dbfe434f141985960cff2fa814, type: 3}
 --- !u!1 &794918002113752631 stripped
 GameObject:
@@ -192,3 +195,18 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   promptText: 'E: Pick up'
+--- !u!114 &80179020695084507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 794918002113752631}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88e55492f2c11d3499a6da009f53d43d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HideNearCamera
+  showDistance: 2
+  maxHiddenSeconds: 0.25
+  viewCamera: {fileID: 0}

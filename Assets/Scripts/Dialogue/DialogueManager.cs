@@ -30,6 +30,7 @@ public class DialogueManager : MonoBehaviour
     AudioSource voiceSource;
     bool movementBlocked;
     bool skipRequested;
+    int startedFrame = -1;   // the key press that started the dialogue (e.g. E: Talk) must not skip its first line
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatics() => Instance = null;
@@ -67,6 +68,7 @@ public class DialogueManager : MonoBehaviour
     void Update()
     {
         if (!IsPlaying || MenuUtility.AnyMenuOpen) return;
+        if (Time.frameCount == startedFrame) return;
 
         bool skipPressed = false;
         if (Keyboard.current != null && skipKey != Key.None && Keyboard.current[skipKey].wasPressedThisFrame)
@@ -84,6 +86,7 @@ public class DialogueManager : MonoBehaviour
         if (playerMadness != null && playerMadness.IsDead) return;
 
         StopDialogue();
+        startedFrame = Time.frameCount;
         currentRoutine = StartCoroutine(PlayRoutine(data));
     }
 

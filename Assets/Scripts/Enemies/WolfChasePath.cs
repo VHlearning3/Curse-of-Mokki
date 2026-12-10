@@ -5,6 +5,9 @@ using UnityEngine;
 /// The child objects are the route points in Hierarchy order: the wolf starts at the first one and
 /// runs towards the last one. The chase starts when the player enters the start circle and ends
 /// (the wolf leaves) when the player reaches the end circle around the last point.
+/// Start Trigger / End Trigger can be any objects in the scene (e.g. marker boxes); then the chase starts
+/// around the start trigger and ends around the end trigger. A route with only one point (where the wolf
+/// waits) makes the wolf run straight at the player.
 /// Shows in the Scene view: red route, yellow start circle, green end circle.
 /// </summary>
 public class WolfChasePath : MonoBehaviour
@@ -16,7 +19,9 @@ public class WolfChasePath : MonoBehaviour
     [SerializeField, Min(0.1f)] float startRadius = 6f;
 
     [Header("End")]
-    [Tooltip("Radius of the safe circle around the last route point (metres). The chase ends when the player gets there.")]
+    [Tooltip("Where the chase ends. Empty = the last route point.")]
+    [SerializeField] Transform endTrigger;
+    [Tooltip("Radius of the safe circle around the end (metres). The chase ends when the player gets there.")]
     [SerializeField, Min(0.1f)] float endRadius = 6f;
 
     [Header("Scene view")]
@@ -27,18 +32,18 @@ public class WolfChasePath : MonoBehaviour
         get
         {
             int n = 0;
-            foreach (Transform c in transform) if (c != startTrigger) n++;
+            foreach (Transform c in transform) if (c != startTrigger && c != endTrigger) n++;
             return n;
         }
     }
 
-    /// <summary>Route point by index (children in Hierarchy order, the start trigger not counted).</summary>
+    /// <summary>Route point by index (children in Hierarchy order, the start / end triggers not counted).</summary>
     public Vector3 GetPoint(int index)
     {
         int n = 0;
         foreach (Transform c in transform)
         {
-            if (c == startTrigger) continue;
+            if (c == startTrigger || c == endTrigger) continue;
             if (n == index) return c.position;
             n++;
         }
@@ -46,7 +51,7 @@ public class WolfChasePath : MonoBehaviour
     }
 
     public Vector3 StartPosition => startTrigger != null ? startTrigger.position : (Count > 1 ? GetPoint(1) : GetPoint(0));
-    public Vector3 EndPosition => Count > 0 ? GetPoint(Count - 1) : transform.position;
+    public Vector3 EndPosition => endTrigger != null ? endTrigger.position : (Count > 0 ? GetPoint(Count - 1) : transform.position);
     public float StartRadius => startRadius;
     public float EndRadius => endRadius;
 

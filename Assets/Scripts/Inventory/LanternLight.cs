@@ -25,6 +25,8 @@ public class LanternLight : MonoBehaviour
     [SerializeField] Vector3 holdOffset = new Vector3(0.25f, -0.35f, 0.4f);
     [Tooltip("Leave empty to use the main camera.")]
     [SerializeField] Transform viewCamera;
+    [Tooltip("Optional: the lantern model in the hand (Hand > … > Lantern). While it is shown the light comes from it; while the hand has put it away (pills, throw) Hold Offset is used.")]
+    [SerializeField] Transform lightSource;
 
     [Header("Light")]
     [SerializeField] Color color = new Color(1f, 0.72f, 0.42f);
@@ -50,6 +52,21 @@ public class LanternLight : MonoBehaviour
     [Tooltip("Point Light brightness compared to the PS1 light.")]
     [SerializeField, Range(0f, 5f)] float pointLightIntensity = 1.5f;
 
+    [Header("Glow inside the lantern (optional)")]
+    [Tooltip("The lantern model in the hand (its glass is swapped to Lit Glass Material while the lantern is lit).")]
+    [SerializeField] Renderer glassRenderer;
+    [Tooltip("Which material slot of the lantern model is the glass.")]
+    [SerializeField, Min(0)] int glassMaterialIndex = 1;
+    [Tooltip("Glass material used while lit (a soft see-through glow). Empty = the glass never changes.")]
+    [SerializeField] Material litGlassMaterial;
+    [Tooltip("Small fake flame inside the glass. Shown only while lit; flickers with the light.")]
+    [SerializeField] Renderer flame;
+    [SerializeField] Color flameColor = new Color(1f, 0.72f, 0.35f);
+    [Tooltip("Flame brightness. About 1 = clearly visible; above ~1.5 it starts to glow (bloom).")]
+    [SerializeField, Range(0f, 3f)] float flameBrightness = 1.15f;
+    [Tooltip("How much the glass glow brightens and dims with the flicker.")]
+    [SerializeField, Range(0f, 1f)] float glassGlow = 0.55f;
+
     [Header("Debug (live)")]
     [SerializeField] bool isOn;
     [SerializeField] bool isLit;
@@ -60,6 +77,11 @@ public class LanternLight : MonoBehaviour
 
     Light pointLight;
     float seed;
+    Material glassOffMaterial;
+    bool glowShown;
+    Vector3 flameBaseScale;
+    MaterialPropertyBlock block;
+    static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
 
     /// <summary>Lantern switched on by the player (it also needs to be carried to light).</summary>
     public bool IsOn { get => isOn; set => isOn = value; }
@@ -71,6 +93,10 @@ public class LanternLight : MonoBehaviour
         if (inventory == null) inventory = GetComponent<PlayerInventory>();
         isOn = startOn;
         seed = Random.value * 100f;
+        block = new MaterialPropertyBlock();
+        if (glassRenderer != null && glassMaterialIndex < glassRenderer.sharedMaterials.Length)
+            glassOffMaterial = glassRenderer.sharedMaterials[glassMaterialIndex];
+        if (flame != null) { flameBaseScale = flame.transform.localScale; flame.enabled = false; }
         if (addPointLight)
         {
             var go = new GameObject("LanternPointLight");
@@ -82,7 +108,7 @@ public class LanternLight : MonoBehaviour
         }
     }
 
-    void OnDisable() => SendOff();
+    void OnDisable() { SendOff(); SetGlow(false, 1f); }
     void OnDestroy() => SendOff();
 
     void Update() => Tick(Time.time);
@@ -95,10 +121,9 @@ public class LanternLight : MonoBehaviour
 
         bool carried = lanternItem == null || (inventory != null && inventory.Has(lanternItem));
         isLit = isOn && carried;
-        if (!isLit) { SendOff(); return; }
+        if (!isLit) { SendOff(); SetGlow(false, 1f); return; }
 
-        Transform cam = viewCamera != null ? viewCamera : (Camera.main != null ? Camera.main.transform : transform);
-        Vector3 pos = cam.TransformPoint(holdOffset);
+        Vector3 pos = LightPosition();
 
         float flicker = 1f;
         if (flickerAmount > 0f)
@@ -107,6 +132,7 @@ public class LanternLight : MonoBehaviour
             flicker = 1f + n * flickerAmount;
         }
         Color c = color * (intensity * flicker);
+        SetGlow(true, flicker);
 
         Shader.SetGlobalVector(PositionId, new Vector4(pos.x, pos.y, pos.z, 1f));
         Shader.SetGlobalVector(ColorId, new Vector4(c.r, c.g, c.b, 1f));
@@ -120,6 +146,53 @@ public class LanternLight : MonoBehaviour
             pointLight.range = range;
             pointLight.intensity = pointLightIntensity * intensity * flicker;
         }
+    }
+
+    /// <summary>Shows or hides the flame and the glowing glass; while shown they follow the flicker.</summary>
+    void SetGlow(bool on, float flicker)
+    {
+        if (on != glowShown)
+        {
+            glowShown = on;
+            if (glassRenderer != null && litGlassMaterial != null && glassOffMaterial != null)
+            {
+                Material[] mats = glassRenderer.sharedMaterials;
+                if (glassMaterialIndex < mats.Length)
+                {
+                    mats[glassMaterialIndex] = on ? litGlassMaterial : glassOffMaterial;
+                    glassRenderer.sharedMaterials = mats;
+                }
+            }
+            if (flame != null) flame.enabled = on;
+        }
+        if (!on) return;
+
+        if (flame != null)
+        {
+            block.SetColor(BaseColorId, flameColor * (flameBrightness * flicker));
+            flame.SetPropertyBlock(block);
+            flame.transform.localScale = new Vector3(flameBaseScale.x, flameBaseScale.y * (0.85f + 0.3f * (flicker - 0.5f)), flameBaseScale.z);
+        }
+        if (glassRenderer != null && litGlassMaterial != null)
+        {
+            Color g = litGlassMaterial.HasProperty(BaseColorId) ? litGlassMaterial.GetColor(BaseColorId) : Color.white;
+            float k = 1f + (flicker - 1f) * 3f * glassGlow;   // flicker ±12 % → glass ±20 %
+            block.SetColor(BaseColorId, new Color(g.r * k, g.g * k, g.b * k, g.a));
+            glassRenderer.SetPropertyBlock(block, glassMaterialIndex);
+            block.Clear();
+        }
+    }
+
+    /// <summary>Where the light is: the hand's lantern if it is shown, otherwise Hold Offset from the camera.</summary>
+    Vector3 LightPosition()
+    {
+        if (lightSource != null && lightSource.gameObject.activeInHierarchy)
+        {
+            Renderer r = lightSource.GetComponent<Renderer>();
+            return r != null ? r.bounds.center : lightSource.position;
+        }
+        Transform cam = viewCamera != null ? viewCamera : (Camera.main != null ? Camera.main.transform : transform);
+        return cam.TransformPoint(holdOffset);
     }
 
     void SendOff()
