@@ -167,7 +167,8 @@ public class DialogueManager : MonoBehaviour
         else if (line.voiceClip != null)
         {
             voiceSource.volume = GameSettings.EffectiveSfxVolume;
-            voiceSource.PlayOneShot(line.voiceClip);
+            voiceSource.pitch = SoundSettings.Pitch(line.voiceClip);
+            voiceSource.PlayOneShot(line.voiceClip, SoundSettings.Volume(line.voiceClip));
         }
     }
 

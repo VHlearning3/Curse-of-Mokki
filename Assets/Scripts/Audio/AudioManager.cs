@@ -203,11 +203,13 @@ public class AudioManager : MonoBehaviour
         {
             pitchVariation = sfxPitchVariation;
         }
+        pitchVariation = SoundSettings.RandomPitch(clip, pitchVariation);
+        volumeScale *= SoundSettings.Volume(clip);
 
         AudioSource source = sfxSources[nextSfxSource];
         nextSfxSource = (nextSfxSource + 1) % sfxSources.Count;
 
-        source.pitch = 1f + UnityEngine.Random.Range(-pitchVariation, pitchVariation);
+        source.pitch = SoundSettings.Pitch(clip) * (1f + UnityEngine.Random.Range(-pitchVariation, pitchVariation));
         source.PlayOneShot(clip, volumeScale);
     }
 
@@ -227,8 +229,9 @@ public class AudioManager : MonoBehaviour
         source.rolloffMode = AudioRolloffMode.Linear;
         source.minDistance = 1f;
         source.maxDistance = sfx3DMaxDistance;
-        source.pitch = 1f + UnityEngine.Random.Range(-sfxPitchVariation, sfxPitchVariation);
-        source.volume = GameSettings.EffectiveSfxVolume * volumeScale;
+        float pitchVariation = SoundSettings.RandomPitch(clip, sfxPitchVariation);
+        source.pitch = SoundSettings.Pitch(clip) * (1f + UnityEngine.Random.Range(-pitchVariation, pitchVariation));
+        source.volume = GameSettings.EffectiveSfxVolume * volumeScale * SoundSettings.Volume(clip);
         source.Play();
         Destroy(temp, clip.length / Mathf.Max(0.01f, source.pitch) + 0.1f);
     }
@@ -292,14 +295,15 @@ public class AudioManager : MonoBehaviour
             yield break;
         }
 
+        source.pitch = SoundSettings.Pitch(next);
         source.volume = 0f;
         source.Play();
         for (float t = 0f; t < fadeTime; t += Time.unscaledDeltaTime)
         {
-            source.volume = Mathf.Lerp(0f, targetVolume(), t / fadeTime);
+            source.volume = Mathf.Lerp(0f, targetVolume() * SoundSettings.Volume(next), t / fadeTime);
             yield return null;
         }
-        source.volume = targetVolume();
+        source.volume = targetVolume() * SoundSettings.Volume(next);
         fading.Remove(source);
     }
 
@@ -318,11 +322,11 @@ public class AudioManager : MonoBehaviour
         }
         if (!fading.Contains(musicSource))
         {
-            musicSource.volume = GameSettings.EffectiveMusicVolume;
+            musicSource.volume = GameSettings.EffectiveMusicVolume * SoundSettings.Volume(musicSource.clip);
         }
         if (!fading.Contains(ambienceSource))
         {
-            ambienceSource.volume = GameSettings.EffectiveSfxVolume;
+            ambienceSource.volume = GameSettings.EffectiveSfxVolume * SoundSettings.Volume(ambienceSource.clip);
         }
     }
 }
