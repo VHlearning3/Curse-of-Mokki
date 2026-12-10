@@ -90,6 +90,12 @@ public class DialogueManager : MonoBehaviour
         currentRoutine = StartCoroutine(PlayRoutine(data));
     }
 
+    /// <summary>Jumps to the next line, like the skip key (used by DialogueSkip).</summary>
+    public void RequestSkip()
+    {
+        if (IsPlaying) skipRequested = true;
+    }
+
     /// <summary>Stops the current dialogue immediately.</summary>
     public void StopDialogue()
     {
