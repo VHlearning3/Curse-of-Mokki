@@ -3770,7 +3770,7 @@ PrefabInstance:
       objectReference: {fileID: 416151411}
     - target: {fileID: 937355948164476444, guid: a8a5669819c5bd243b816d95e3aac92a, type: 3}
       propertyPath: onEnded.m_PersistentCalls.m_Calls.Array.size
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 937355948164476444, guid: a8a5669819c5bd243b816d95e3aac92a, type: 3}
       propertyPath: onStarted.m_PersistentCalls.m_Calls.Array.size
@@ -3789,6 +3789,10 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 937355948164476444, guid: a8a5669819c5bd243b816d95e3aac92a, type: 3}
+      propertyPath: onEnded.m_PersistentCalls.m_Calls.Array.data[4].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 937355948164476444, guid: a8a5669819c5bd243b816d95e3aac92a, type: 3}
       propertyPath: onEnded.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 548599664}
@@ -3804,6 +3808,10 @@ PrefabInstance:
       propertyPath: onEnded.m_PersistentCalls.m_Calls.Array.data[3].m_Target
       value: 
       objectReference: {fileID: 386602482}
+    - target: {fileID: 937355948164476444, guid: a8a5669819c5bd243b816d95e3aac92a, type: 3}
+      propertyPath: onEnded.m_PersistentCalls.m_Calls.Array.data[4].m_Target
+      value: 
+      objectReference: {fileID: 734206280}
     - target: {fileID: 937355948164476444, guid: a8a5669819c5bd243b816d95e3aac92a, type: 3}
       propertyPath: onStarted.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 6
@@ -3837,15 +3845,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1203867359}
     - target: {fileID: 937355948164476444, guid: a8a5669819c5bd243b816d95e3aac92a, type: 3}
+      propertyPath: onEnded.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 937355948164476444, guid: a8a5669819c5bd243b816d95e3aac92a, type: 3}
       propertyPath: onEnded.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
-      value: 2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 937355948164476444, guid: a8a5669819c5bd243b816d95e3aac92a, type: 3}
       propertyPath: onEnded.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
-      value: 2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 937355948164476444, guid: a8a5669819c5bd243b816d95e3aac92a, type: 3}
       propertyPath: onEnded.m_PersistentCalls.m_Calls.Array.data[3].m_CallState
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 937355948164476444, guid: a8a5669819c5bd243b816d95e3aac92a, type: 3}
+      propertyPath: onEnded.m_PersistentCalls.m_Calls.Array.data[4].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 937355948164476444, guid: a8a5669819c5bd243b816d95e3aac92a, type: 3}
@@ -3859,6 +3875,10 @@ PrefabInstance:
     - target: {fileID: 937355948164476444, guid: a8a5669819c5bd243b816d95e3aac92a, type: 3}
       propertyPath: onEnded.m_PersistentCalls.m_Calls.Array.data[3].m_MethodName
       value: Show
+      objectReference: {fileID: 0}
+    - target: {fileID: 937355948164476444, guid: a8a5669819c5bd243b816d95e3aac92a, type: 3}
+      propertyPath: onEnded.m_PersistentCalls.m_Calls.Array.data[4].m_MethodName
+      value: Load
       objectReference: {fileID: 0}
     - target: {fileID: 937355948164476444, guid: a8a5669819c5bd243b816d95e3aac92a, type: 3}
       propertyPath: onStarted.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
@@ -3903,6 +3923,10 @@ PrefabInstance:
     - target: {fileID: 937355948164476444, guid: a8a5669819c5bd243b816d95e3aac92a, type: 3}
       propertyPath: onEnded.m_PersistentCalls.m_Calls.Array.data[3].m_TargetAssemblyTypeName
       value: TipBox, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 937355948164476444, guid: a8a5669819c5bd243b816d95e3aac92a, type: 3}
+      propertyPath: onEnded.m_PersistentCalls.m_Calls.Array.data[4].m_TargetAssemblyTypeName
+      value: SceneTransfer, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 937355948164476444, guid: a8a5669819c5bd243b816d95e3aac92a, type: 3}
       propertyPath: onEnded.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_BoolArgument
@@ -4298,6 +4322,51 @@ Transform:
   m_Children:
   - {fileID: 833258947}
   m_Father: {fileID: 745579285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &734206279
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 734206281}
+  - component: {fileID: 734206280}
+  m_Layer: 0
+  m_Name: SceneTransfer_Valtteri
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &734206280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 734206279}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aaa88da6c549c2d46869f47d409dece2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneTransfer
+  sceneName: Valtteri
+--- !u!4 &734206281
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 734206279}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &737020976
 PrefabInstance:
@@ -11452,3 +11521,4 @@ SceneRoots:
   - {fileID: 519811897}
   - {fileID: 1455248511}
   - {fileID: 629695038}
+  - {fileID: 734206281}
