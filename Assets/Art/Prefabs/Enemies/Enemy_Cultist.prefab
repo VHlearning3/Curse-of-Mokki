@@ -227,10 +227,16 @@ MonoBehaviour:
   mouthVolume: 1
   walkSound: SFX_WalkEnemy
   chaseSound: SFX_RunEnemy
-  walkEvery: 1.2
-  chaseEvery: 1.2
   stepVolume: 0.8
   attackSound: SFX_EnemyAttack
   attackVolume: 1
+  walkState: Walk
+  stepPhases:
+  - 0.28
+  - 0.73
+  walkEvery: 0.72
+  chaseEvery: 0.36
   hearDistance: 30
+  maxDistance: 25
   moveThreshold: 0.2
+  randomPitch: 0.05

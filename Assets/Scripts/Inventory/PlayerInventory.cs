@@ -75,6 +75,13 @@ public class PlayerInventory : MonoBehaviour
         return true;
     }
 
+    /// <summary>Takes away every one of this item (e.g. the lantern at the start of the ending). Usable from UnityEvents.</summary>
+    public void RemoveAll(ItemData item)
+    {
+        int count = Count(item);
+        if (count > 0) Remove(item, count);
+    }
+
     /// <summary>True if the player carries at least this many (e.g. a door checking for its key).</summary>
     public bool Has(ItemData item, int amount = 1) => Count(item) >= amount;
 

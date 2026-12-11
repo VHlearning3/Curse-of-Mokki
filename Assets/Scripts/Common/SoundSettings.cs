@@ -16,8 +16,9 @@ public class SoundSettings : ScriptableObject
     public class Entry
     {
         public AudioClip clip;
-        [Tooltip("Multiplies the volume the playing script uses. 1 = unchanged, 0 = silent.")]
-        [Range(0f, 1f)] public float volume = 1f;
+        [Tooltip("Multiplies the volume the playing script uses. 1 = unchanged, 0 = silent, above 1 = louder than the file (up to 4×; " +
+                 "only where the playing script can boost, e.g. CultistSounds; others stop at 1).")]
+        [Range(0f, 4f)] public float volume = 1f;
         [Tooltip("Playback speed / pitch. 1 = unchanged, 0.5 = an octave lower and slower, 2 = an octave higher and faster.")]
         [Range(0.5f, 2f)] public float pitch = 1f;
         [Tooltip("On = use Random Pitch below instead of the playing script's own random pitch.")]
@@ -72,7 +73,7 @@ public class SoundSettings : ScriptableObject
         return s.lookup.TryGetValue(clip, out var entry) ? entry : null;
     }
 
-    /// <summary>Volume multiplier of a sound file (1 if it has no settings).</summary>
+    /// <summary>Volume multiplier of a sound file (1 if it has no settings). Can be above 1 (boost, see AudioGain).</summary>
     public static float Volume(AudioClip clip) => Find(clip)?.volume ?? 1f;
 
     /// <summary>Pitch of a sound file (1 if it has no settings).</summary>
@@ -144,6 +145,8 @@ public class SoundSettingsEditor : UnityEditor.Editor
         UnityEditor.EditorGUILayout.HelpBox(
             "One row per sound file in Assets/Audio/Resources (new files appear here by themselves).\n" +
             "Volume multiplies the volume the playing script uses (1 = unchanged). Pitch 1 = unchanged. " +
+            "Volume above 1 makes the sound louder than the file (up to 4×), but only where the playing script can boost it " +
+            "(CultistSounds); sounds played by AudioManager stop at 1.\n" +
             "Random Pitch overrides the script's own random pitch when ticked.\n" +
             "▶ plays the file with these settings. 'avg / peak' is the file's own loudness: files around avg −22 dB match each other.",
             UnityEditor.MessageType.Info);
@@ -225,7 +228,10 @@ public class SoundSettingsEditor : UnityEditor.Editor
         previewSource.clip = clip;
         float variation = e.overrideRandomPitch ? e.randomPitch : 0f;
         previewSource.pitch = e.pitch * (1f + UnityEngine.Random.Range(-variation, variation));
-        previewSource.volume = e.volume;
+        previewSource.volume = Mathf.Min(1f, e.volume);
+        var gain = previewObject.GetComponent<AudioGain>();
+        if (gain == null) gain = previewObject.AddComponent<AudioGain>();
+        gain.gain = Mathf.Max(1f, e.volume);
         previewSource.Play();
     }
 

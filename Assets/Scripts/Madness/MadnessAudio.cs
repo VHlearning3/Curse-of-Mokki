@@ -3,7 +3,7 @@ using UnityEngine;
 /// <summary>
 /// Madness sounds (GDD SFX_Madness: "whispering… effect when madness is high"), on the player:
 /// - Whisper: loops, fades in from Whisper Start % and is loudest at 100 % madness.
-/// - Heartbeat (SFX_HeartBeat): loops from Heartbeat Start % madness (70 = sanity 30), louder and faster as madness rises.
+/// - Heartbeat (SFX_HeartBeat): loops from Heartbeat Start % madness (quiet), louder and faster until Heartbeat Full % (loudest and fastest from there on).
 /// Per sound file volume / pitch: Assets/Audio/Resources/SoundSettings.
 /// Volumes follow the game's SFX volume; paused while a menu is open; silent after death.
 /// Needs PlayerMadness on the same object (or set it).
@@ -26,11 +26,13 @@ public class MadnessAudio : MonoBehaviour
     [Tooltip("Empty = found by name 'SFX_HeartBeat' in Assets/Audio/Resources.")]
     [SerializeField] AudioClip heartbeatClip;
     [SerializeField] bool heartbeatEnabled = true;
-    [Tooltip("Madness % where the heartbeat starts (sanity = 100 − madness, so 70 = sanity 30; 80 = the danger zone, where a hit kills).")]
-    [SerializeField, Range(0f, 100f)] float heartbeatStartPercent = 70f;
-    [Tooltip("Volume when the heartbeat starts and at 100 % madness.")]
-    [SerializeField] Vector2 heartbeatVolume = new Vector2(0.6f, 1f);
-    [Tooltip("Playback speed when the heartbeat starts and at 100 % madness (faster = quicker beats, slightly higher).")]
+    [Tooltip("Madness % where the heartbeat starts, quietly (sanity = 100 − madness, so 20 = sanity 80).")]
+    [SerializeField, Range(0f, 100f)] float heartbeatStartPercent = 20f;
+    [Tooltip("Madness % where the heartbeat is at its loudest and fastest (80 = the danger zone, where a hit kills). It stays there above this.")]
+    [SerializeField, Range(0f, 100f)] float heartbeatFullPercent = 80f;
+    [Tooltip("Volume at Heartbeat Start % and at Heartbeat Full %.")]
+    [SerializeField] Vector2 heartbeatVolume = new Vector2(0.1f, 1f);
+    [Tooltip("Playback speed at Heartbeat Start % and at Heartbeat Full % (faster = quicker beats, slightly higher).")]
     [SerializeField] Vector2 heartbeatSpeed = new Vector2(1f, 1.4f);
 
     [Header("Fading")]
@@ -92,7 +94,7 @@ public class MadnessAudio : MonoBehaviour
         bool alive = !madness.IsDead;
 
         float whisperTarget = whisperEnabled && alive ? Ramp(m, whisperStartPercent) * whisperMaxVolume : 0f;
-        float heartT = Ramp(m, heartbeatStartPercent);
+        float heartT = Ramp(m, heartbeatStartPercent, heartbeatFullPercent);
         bool heartOn = heartbeatEnabled && alive && m >= heartbeatStartPercent;
         float heartTarget = heartOn ? Mathf.Lerp(heartbeatVolume.x, heartbeatVolume.y, heartT) : 0f;
 
@@ -107,10 +109,13 @@ public class MadnessAudio : MonoBehaviour
     }
 
     /// <summary>0 at start%, 1 at 100 %.</summary>
-    static float Ramp(float madnessValue, float startPercent)
+    static float Ramp(float madnessValue, float startPercent) => Ramp(madnessValue, startPercent, PlayerMadness.MaxMadness);
+
+    /// <summary>0 at start%, 1 at full% and above.</summary>
+    static float Ramp(float madnessValue, float startPercent, float fullPercent)
     {
-        if (startPercent >= PlayerMadness.MaxMadness) return madnessValue >= PlayerMadness.MaxMadness ? 1f : 0f;
-        return Mathf.Clamp01((madnessValue - startPercent) / (PlayerMadness.MaxMadness - startPercent));
+        if (fullPercent <= startPercent) return madnessValue >= startPercent ? 1f : 0f;
+        return Mathf.Clamp01((madnessValue - startPercent) / (fullPercent - startPercent));
     }
 
     static void Apply(AudioSource source, float volume)
