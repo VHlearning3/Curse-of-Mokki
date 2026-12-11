@@ -13,6 +13,8 @@ public class EndingSequence : MonoBehaviour
     [SerializeField] private FriendBedtime bedtime;
     [SerializeField] private Transform friendSpot;
     [SerializeField] private Transform windowSpot;
+    [SerializeField] private GameObject fishGod;
+    [SerializeField] private Transform fishView;
     [SerializeField] private DialogueData dialogue;
     [SerializeField] private TipBox tips;
     [SerializeField] private DeathEndScreen endScreen;
@@ -25,7 +27,10 @@ public class EndingSequence : MonoBehaviour
     [SerializeField] private float wakeDelay = 1.5f;
     [SerializeField] private float friendHeadHeight = 1.5f;
     [SerializeField] private float windowDistance = 1.5f;
-    [SerializeField] private float windowSeconds = 6f;
+    [SerializeField] private float windowSeconds = 2f;
+    [SerializeField] private float zoomSeconds = 6f;
+    [SerializeField] private float fishSeconds = 4f;
+    [SerializeField] private float fishRiseDepth = 10f;
     [SerializeField] private float morningFog = 0.002f;
     [SerializeField] private string windowTip = "Walk to the window";
     [SerializeField] private string collapseSound = "";
@@ -151,7 +156,37 @@ public class EndingSequence : MonoBehaviour
         }
 
         yield return new WaitForSeconds(windowSeconds);
+        yield return ZoomToLake();
+        yield return new WaitForSeconds(fishSeconds);
         endScreen.ShowEnd();
+    }
+
+    IEnumerator ZoomToLake()
+    {
+        player.SetControlEnabled(false);
+
+        Transform eye = cutsceneCamera.transform;
+        Vector3 startPosition = playerCamera.transform.position;
+        Quaternion startRotation = playerCamera.transform.rotation;
+        Vector3 fishEnd = fishGod.transform.position;
+        Vector3 fishStart = fishEnd + Vector3.down * fishRiseDepth;
+        float time = 0f;
+
+        eye.SetPositionAndRotation(startPosition, startRotation);
+        cutsceneCamera.fieldOfView = playerCamera.fieldOfView;
+        fishGod.transform.position = fishStart;
+        fishGod.SetActive(true);
+        cutsceneCamera.gameObject.SetActive(true);
+        playerCamera.gameObject.SetActive(false);
+
+        while (time < zoomSeconds)
+        {
+            time += Time.deltaTime;
+            float progress = Mathf.SmoothStep(0f, 1f, time / zoomSeconds);
+            eye.SetPositionAndRotation(Vector3.Lerp(startPosition, fishView.position, progress), Quaternion.Slerp(startRotation, fishView.rotation, progress));
+            fishGod.transform.position = Vector3.Lerp(fishStart, fishEnd, progress);
+            yield return null;
+        }
     }
 
     float DistanceToWindow()

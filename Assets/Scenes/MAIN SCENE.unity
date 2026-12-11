@@ -1215,6 +1215,88 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 127225102}
   m_Mesh: {fileID: -1251540933042971349, guid: 6c26fef0b7a424a44b82a642cb558fc4, type: 3}
+--- !u!1001 &140731132
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 0d25eead1e211ce44a97836eedf57dec, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 4.8869886
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0d25eead1e211ce44a97836eedf57dec, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 4.8869886
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0d25eead1e211ce44a97836eedf57dec, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 4.8869886
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0d25eead1e211ce44a97836eedf57dec, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -105.71947
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0d25eead1e211ce44a97836eedf57dec, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 6.5143433
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0d25eead1e211ce44a97836eedf57dec, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 90.98945
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0d25eead1e211ce44a97836eedf57dec, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.33960295
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0d25eead1e211ce44a97836eedf57dec, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.2809958
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0d25eead1e211ce44a97836eedf57dec, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.8912047
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0d25eead1e211ce44a97836eedf57dec, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.107076414
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0d25eead1e211ce44a97836eedf57dec, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0d25eead1e211ce44a97836eedf57dec, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0d25eead1e211ce44a97836eedf57dec, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4202798675411607032, guid: 0d25eead1e211ce44a97836eedf57dec, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 19f810865dff81644b224117e3ceeb9a, type: 2}
+    - target: {fileID: 919132149155446097, guid: 0d25eead1e211ce44a97836eedf57dec, type: 3}
+      propertyPath: m_Name
+      value: Ending_FishGod
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 0d25eead1e211ce44a97836eedf57dec, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0d25eead1e211ce44a97836eedf57dec, type: 3}
+--- !u!1 &140731133 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 0d25eead1e211ce44a97836eedf57dec, type: 3}
+  m_PrefabInstance: {fileID: 140731132}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &168640214
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7122,6 +7204,8 @@ MonoBehaviour:
   bedtime: {fileID: 2020136973}
   friendSpot: {fileID: 1575573498}
   windowSpot: {fileID: 1431067498}
+  fishGod: {fileID: 140731133}
+  fishView: {fileID: 1192554582}
   dialogue: {fileID: 11400000, guid: c7e1378ee071ec143bf09cb6853aa645, type: 2}
   tips: {fileID: 386602482}
   endScreen: {fileID: 808378259}
@@ -7132,7 +7216,11 @@ MonoBehaviour:
   wakeDelay: 1.5
   friendHeadHeight: 1.5
   windowDistance: 1.5
-  windowSeconds: 6
+  windowSeconds: 2
+  zoomSeconds: 6
+  fishSeconds: 4
+  fishRiseDepth: 49.722794
+  morningFog: 0.002
   windowTip: Walk to the window
   collapseSound: 
   music: SFX_MUSEnding
@@ -7990,6 +8078,37 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3fcf04ac657fc4f43b789e46052127e8, type: 3}
+--- !u!1 &1192554581
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1192554582}
+  m_Layer: 0
+  m_Name: Ending_FishView
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1192554582
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1192554581}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.051600322, y: -0.40831512, z: 0.023125308, w: 0.91108805}
+  m_LocalPosition: {x: -36.316048, y: 21.02, z: 28.437057}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1199544860
 GameObject:
   m_ObjectHideFlags: 0
@@ -11887,6 +12006,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 867309325770231239, guid: 4754a967dbdea0b47aadb84a82ebf6bb, type: 3}
+      propertyPath: m_StopNaN
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1716002374634964096, guid: 4754a967dbdea0b47aadb84a82ebf6bb, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -12787,3 +12910,5 @@ SceneRoots:
   - {fileID: 1063240970}
   - {fileID: 1108690089}
   - {fileID: 1431067498}
+  - {fileID: 140731132}
+  - {fileID: 1192554582}
