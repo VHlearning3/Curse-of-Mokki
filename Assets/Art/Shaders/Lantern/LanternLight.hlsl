@@ -12,7 +12,7 @@ float4 _LanternPosition;
 float4 _LanternColor;
 float4 _LanternParams;
 
-void Lantern_float(float3 PositionWS, out float4 Light)
+void Lantern_float(float3 PositionWS, float3 Normal, out float4 Light)
 {
     Light = float4(0, 0, 0, 0);
 #if !defined(SHADERGRAPH_PREVIEW)
@@ -31,7 +31,8 @@ void Lantern_float(float3 PositionWS, out float4 Light)
     if (bands >= 1.0) atten = floor(atten * bands + 0.5) / bands;
 
     // Faceted (flat) surface normal from screen-space derivatives: low-poly look, no mesh normals needed.
-    float3 n = normalize(cross(ddy(PositionWS), ddx(PositionWS)));
+    // float3 n = normalize(cross(ddy(PositionWS), ddx(PositionWS)));
+    float3 n = Normal;
     float3 l = toLight / max(dist, 1e-4);
     float facing = abs(dot(n, l));            // abs: works for both sides (foliage cards)
     float shade = lerp(facing, 1.0, saturate(_LanternParams.w));
