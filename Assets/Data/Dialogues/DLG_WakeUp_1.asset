@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
   - speakerName: You
-    text: Huh, where is my friend?
+    text: He's gone... I didn't...
     voiceClipName: 
     voiceClip: {fileID: 0}
     duration: 2.5
