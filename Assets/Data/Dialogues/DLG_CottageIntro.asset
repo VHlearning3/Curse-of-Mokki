@@ -47,4 +47,4 @@ MonoBehaviour:
   blockMovement: 0
   canSkip: 1
   minLineDuration: 2
-  secondsPerWord: 0.35
+  secondsPerWord: 0.5
