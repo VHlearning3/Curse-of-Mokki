@@ -15,6 +15,8 @@ public class EndingSequence : MonoBehaviour
     [SerializeField] private Transform windowSpot;
     [SerializeField] private GameObject fishGod;
     [SerializeField] private Transform fishView;
+    [SerializeField] private GameObject doorClosed;
+    [SerializeField] private GameObject doorOpen;
     [SerializeField] private DialogueData dialogue;
     [SerializeField] private TipBox tips;
     [SerializeField] private DeathEndScreen endScreen;
@@ -34,7 +36,7 @@ public class EndingSequence : MonoBehaviour
     [SerializeField] private float morningFog = 0.002f;
     [SerializeField] private string windowTip = "Walk to the window";
     [SerializeField] private string collapseSound = "";
-    [SerializeField] private string music = "SFX_MUSEnding";
+    [SerializeField] private string music = "SFX_MUSEnding(fixed)";
 
     // ----- State -----
     private bool isGoingToWindow;
@@ -70,6 +72,7 @@ public class EndingSequence : MonoBehaviour
 
         madness.ResetMadness(0f);
         RenderSettings.fogDensity = morningFog;
+        CloseDoor();
         StartCoroutine(MeetFriend());
     }
 
@@ -119,6 +122,12 @@ public class EndingSequence : MonoBehaviour
         {
             GoToWindow();
         }
+    }
+
+    void CloseDoor()
+    {
+        doorClosed.SetActive(true);
+        doorOpen.SetActive(false);
     }
 
     void PlaceFriend()

@@ -7161,6 +7161,8 @@ MonoBehaviour:
   windowSpot: {fileID: 1431067498}
   fishGod: {fileID: 140731133}
   fishView: {fileID: 1192554582}
+  doorClosed: {fileID: 906081001}
+  doorOpen: {fileID: 947924513}
   dialogue: {fileID: 11400000, guid: c7e1378ee071ec143bf09cb6853aa645, type: 2}
   tips: {fileID: 386602482}
   endScreen: {fileID: 808378259}
@@ -7178,7 +7180,7 @@ MonoBehaviour:
   morningFog: 0.002
   windowTip: Walk to the window
   collapseSound: 
-  music: SFX_MUSEnding
+  music: SFX_MUSEnding(fixed)
 --- !u!320 &1063240969
 PlayableDirector:
   m_ObjectHideFlags: 0
