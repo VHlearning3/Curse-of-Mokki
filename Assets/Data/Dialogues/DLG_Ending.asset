@@ -38,6 +38,12 @@ MonoBehaviour:
     voiceClipName: 
     voiceClip: {fileID: 0}
     duration: 0
+  - speakerName: Friend
+    text: Look outside It's mid winter. There's no way mosquito could have survived
+      this long.
+    voiceClipName: 
+    voiceClip: {fileID: 0}
+    duration: 0
   blockMovement: 1
   canSkip: 1
   minLineDuration: 2
