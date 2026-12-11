@@ -3185,7 +3185,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2344097280304769156, guid: 0b398ab13871d6f4ba9c205916610556, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2654261422125190678, guid: 0b398ab13871d6f4ba9c205916610556, type: 3}
       propertyPath: m_TagString
@@ -7119,15 +7119,21 @@ MonoBehaviour:
   playerCamera: {fileID: 2006677607}
   cutsceneCamera: {fileID: 1917585745}
   friend: {fileID: 106373908}
+  bedtime: {fileID: 2020136973}
   friendSpot: {fileID: 1575573498}
+  windowSpot: {fileID: 1431067498}
   dialogue: {fileID: 11400000, guid: c7e1378ee071ec143bf09cb6853aa645, type: 2}
+  tips: {fileID: 386602482}
   endScreen: {fileID: 808378259}
   collapseSeconds: 2.5
   fallHeight: 1.3
   fallTilt: 70
   collapseMadness: 75
   wakeDelay: 1.5
-  endDelay: 2
+  friendHeadHeight: 1.5
+  windowDistance: 1.5
+  windowSeconds: 6
+  windowTip: Walk to the window
   collapseSound: 
   music: SFX_MUSEnding
 --- !u!320 &1063240969
@@ -8825,6 +8831,37 @@ Transform:
   - {fileID: 2008456835}
   - {fileID: 1620748145}
   - {fileID: 884018039}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1431067497
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1431067498}
+  m_Layer: 0
+  m_Name: Ending_WindowSpot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1431067498
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1431067497}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0.40902865, z: -0, w: 0.91252154}
+  m_LocalPosition: {x: 199.72449, y: 60.41792, z: -182.01328}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1455248510
@@ -12749,3 +12786,4 @@ SceneRoots:
   - {fileID: 892405134}
   - {fileID: 1063240970}
   - {fileID: 1108690089}
+  - {fileID: 1431067498}

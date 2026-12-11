@@ -10,8 +10,11 @@ public class EndingSequence : MonoBehaviour
     [SerializeField] private Camera playerCamera;
     [SerializeField] private Camera cutsceneCamera;
     [SerializeField] private FriendNPC friend;
+    [SerializeField] private FriendBedtime bedtime;
     [SerializeField] private Transform friendSpot;
+    [SerializeField] private Transform windowSpot;
     [SerializeField] private DialogueData dialogue;
+    [SerializeField] private TipBox tips;
     [SerializeField] private DeathEndScreen endScreen;
 
     // ----- Settings -----
@@ -20,12 +23,16 @@ public class EndingSequence : MonoBehaviour
     [SerializeField] private float fallTilt = 70f;
     [SerializeField] private float collapseMadness = 75f;
     [SerializeField] private float wakeDelay = 1.5f;
-    [SerializeField] private float endDelay = 2f;
+    [SerializeField] private float friendHeadHeight = 1.5f;
+    [SerializeField] private float windowDistance = 1.5f;
+    [SerializeField] private float windowSeconds = 6f;
+    [SerializeField] private float morningFog = 0.002f;
+    [SerializeField] private string windowTip = "Walk to the window";
     [SerializeField] private string collapseSound = "";
     [SerializeField] private string music = "SFX_MUSEnding";
 
     // ----- State -----
-    private bool hasEnded;
+    private bool isGoingToWindow;
 
     public void Collapse()
     {
@@ -51,8 +58,13 @@ public class EndingSequence : MonoBehaviour
             playerBody.enabled = true;
         }
 
+        if (bedtime != null)
+        {
+            bedtime.enabled = false;
+        }
+
         madness.ResetMadness(0f);
-        player.SetControlEnabled(false);
+        RenderSettings.fogDensity = morningFog;
         StartCoroutine(MeetFriend());
     }
 
@@ -80,41 +92,72 @@ public class EndingSequence : MonoBehaviour
 
             yield return null;
         }
+
+        PlaceFriend();
     }
 
     IEnumerator MeetFriend()
     {
-        yield return new WaitForSeconds(wakeDelay);
+        PlaceFriend();
+        player.GetComponent<PlayerCamera>().LookAt(friend.transform.position + Vector3.up * friendHeadHeight, wakeDelay);
 
         if (music != "")
         {
             AudioManager.Instance.PlayMusic(music);
         }
 
-        friend.Appear(friendSpot);
-        friend.LookAt(player.transform);
-        friend.OnTalkEnded += FinishGame;
+        yield return new WaitForSeconds(wakeDelay);
+
+        friend.OnTalkEnded += GoToWindow;
 
         if (!friend.Talk(dialogue, false))
         {
-            FinishGame();
+            GoToWindow();
         }
     }
 
-    void FinishGame()
+    void PlaceFriend()
     {
-        friend.OnTalkEnded -= FinishGame;
+        friend.Appear(friendSpot);
+        friend.LookAt(player.transform);
+    }
 
-        if (!hasEnded)
+    void GoToWindow()
+    {
+        friend.OnTalkEnded -= GoToWindow;
+
+        if (isGoingToWindow)
         {
-            hasEnded = true;
-            StartCoroutine(ShowTheEnd());
+            return;
         }
+
+        isGoingToWindow = true;
+        player.SetControlEnabled(true);
+        friend.PointAt(windowSpot);
+
+        if (tips != null && windowTip != "")
+        {
+            tips.Show(windowTip);
+        }
+
+        StartCoroutine(WaitAtWindow());
     }
 
-    IEnumerator ShowTheEnd()
+    IEnumerator WaitAtWindow()
     {
-        yield return new WaitForSeconds(endDelay);
+        while (DistanceToWindow() > windowDistance)
+        {
+            yield return null;
+        }
+
+        yield return new WaitForSeconds(windowSeconds);
         endScreen.ShowEnd();
+    }
+
+    float DistanceToWindow()
+    {
+        Vector3 toWindow = windowSpot.position - player.transform.position;
+        toWindow.y = 0f;
+        return toWindow.magnitude;
     }
 }
