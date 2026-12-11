@@ -107,6 +107,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6ec3bdc40a81c8b439d5b372be86dcd8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8632730515772967889}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6ec3bdc40a81c8b439d5b372be86dcd8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5412013352951786563}
   m_SourcePrefab: {fileID: 100100000, guid: 6ec3bdc40a81c8b439d5b372be86dcd8, type: 3}
 --- !u!4 &474309790377427196 stripped
 Transform:
@@ -221,6 +224,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 5412013352951786563}
+        m_TargetAssemblyTypeName: UnityEngine.AI.NavMeshObstacle, UnityEngine
+        m_MethodName: set_enabled
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   lockedSound: SFX_InteractionLock
   openSound: SFX_InteractionDoor
 --- !u!114 &8632730515772967889
@@ -251,3 +266,19 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   promptText: 'E: Open'
+--- !u!208 &5412013352951786563
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 999454494777383494}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.95, y: 1.8, z: 0.3}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: -0.13, y: 2.46, z: -2.43}
+  m_TimeToStationary: 0.5
