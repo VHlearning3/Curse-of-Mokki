@@ -67,10 +67,14 @@ public class CultistAI : MonoBehaviour, IRespawnResettable, INoiseListener
     [SerializeField, Min(0f)] float chaseSpeed = 3.5f;
     [Tooltip("Distance to start a hit (m).")]
     [SerializeField, Min(0.1f)] float attackRange = 1.6f;
-    [Tooltip("Seconds between starting the attack and the hit landing (the player can still run). 0.45 = arms fully out in the attack animation.")]
-    [SerializeField, Min(0f)] float attackWindup = 0.45f;
+    [Tooltip("Seconds between starting the attack and the hit landing (the player can still run). The arms are out from 0.27 s in the attack animation; 0.3 = the kill lands as the arm reaches out (was 0.45 until 2026-12-15).")]
+    [SerializeField, Min(0f)] float attackWindup = 0.3f;
     [Tooltip("On = the cultist's hit always kills at once (Vili 2026-12-15). Off = a hit adds madness and kills only in the madness danger zone.")]
     [SerializeField] bool alwaysKill = true;
+    [Tooltip("Always Kill: seconds from the kill to the death screen (used instead of the death screen's own Death Delay for this death).")]
+    [SerializeField, Min(0f)] float deathScreenDelay = 0.7f;
+    [Tooltip("Always Kill: on = the player can't move or look after the killing hit, and the screen flashes red, so the death is clear at once.")]
+    [SerializeField] bool freezePlayerOnKill = true;
     [Tooltip("Madness added by a hit when Always Kill is off. 0 = the PlayerMadness default hit amount.")]
     [SerializeField, Min(0f)] float hitMadness = 0f;
     [Tooltip("GDD: the cultist disappears if its hit doesn't kill.")]
@@ -312,7 +316,7 @@ public class CultistAI : MonoBehaviour, IRespawnResettable, INoiseListener
     void Hit()
     {
         bool killed;
-        if (alwaysKill) { madness.Kill(); killed = true; }
+        if (alwaysKill) { madness.KillByHit(deathScreenDelay, freezePlayerOnKill); killed = true; }
         else killed = hitMadness > 0f ? madness.TakeHit(hitMadness) : madness.TakeHit();
         OnHitPlayer?.Invoke(killed);
         animHold = attackFinishSeconds; // let the attack animation play out

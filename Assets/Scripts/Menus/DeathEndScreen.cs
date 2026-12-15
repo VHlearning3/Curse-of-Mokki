@@ -35,6 +35,14 @@ public class DeathEndScreen : MonoBehaviour
     [SerializeField] bool showOnDeath = true;
     [Tooltip("Seconds between the death and the screen (lets the death effect play).")]
     [SerializeField, Min(0f)] float deathDelay = 1.5f;
+    [Tooltip("Optional full-screen red image (alpha 0, not a raycast target) that flashes when the player is killed by a hit (PlayerMadness.KillByHit, e.g. the cultist), until the screen opens. That death also uses its own delay instead of Death Delay.")]
+    [SerializeField] UnityEngine.UI.Graphic hitFlash;
+    [Tooltip("Flash alpha at the moment of the hit.")]
+    [SerializeField, Range(0f, 1f)] float hitFlashPeak = 0.6f;
+    [Tooltip("Alpha the flash fades to and stays at until the screen opens.")]
+    [SerializeField, Range(0f, 1f)] float hitFlashHold = 0.3f;
+    [Tooltip("Seconds of the fade from Peak to Hold.")]
+    [SerializeField, Min(0.01f)] float hitFlashFade = 0.35f;
 
     [Header("Quit to main menu")]
     [Tooltip("Off = restarts this scene with its main menu open (testing). On = loads the scene below.")]
@@ -49,6 +57,7 @@ public class DeathEndScreen : MonoBehaviour
     public Mode CurrentMode { get; private set; } = Mode.Hidden;
 
     Coroutine pendingShow;
+    Coroutine flashing;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatics() { IsOpen = false; }
@@ -82,14 +91,46 @@ public class DeathEndScreen : MonoBehaviour
     {
         if (!showOnDeath) return;
         if (pendingShow != null) StopCoroutine(pendingShow);
-        pendingShow = StartCoroutine(ShowDeathAfterDelay());
+        float delay = madness != null && madness.DeathScreenDelay >= 0f ? madness.DeathScreenDelay : deathDelay;
+        if (madness != null && madness.DiedFromHit && hitFlash != null)
+        {
+            StopFlash();
+            flashing = StartCoroutine(HitFlash());
+        }
+        pendingShow = StartCoroutine(ShowDeathAfterDelay(delay));
     }
 
-    IEnumerator ShowDeathAfterDelay()
+    IEnumerator ShowDeathAfterDelay(float delay)
     {
-        if (deathDelay > 0f) yield return new WaitForSecondsRealtime(deathDelay);
+        if (delay > 0f) yield return new WaitForSecondsRealtime(delay);
         pendingShow = null;
         ShowDeath();
+    }
+
+    IEnumerator HitFlash()
+    {
+        for (float t = 0f; t < hitFlashFade; t += Time.unscaledDeltaTime)
+        {
+            SetFlashAlpha(Mathf.Lerp(hitFlashPeak, hitFlashHold, t / hitFlashFade));
+            yield return null;
+        }
+        SetFlashAlpha(hitFlashHold);
+        flashing = null;
+    }
+
+    void StopFlash()
+    {
+        if (flashing != null) StopCoroutine(flashing);
+        flashing = null;
+        SetFlashAlpha(0f);
+    }
+
+    void SetFlashAlpha(float alpha)
+    {
+        if (hitFlash == null) return;
+        Color c = hitFlash.color;
+        c.a = alpha;
+        hitFlash.color = c;
     }
 
     /// <summary>Shows the death screen now.</summary>
@@ -101,6 +142,7 @@ public class DeathEndScreen : MonoBehaviour
     void Show(Mode mode, string title)
     {
         if (PauseMenu.IsPaused) FindFirstObjectByType<PauseMenu>()?.Resume();
+        StopFlash();
         CurrentMode = mode;
         IsOpen = true;
         Time.timeScale = 0f;
@@ -157,6 +199,7 @@ public class DeathEndScreen : MonoBehaviour
 
     void Hide()
     {
+        StopFlash();
         CurrentMode = Mode.Hidden;
         IsOpen = false;
         if (content != null) content.SetActive(false);

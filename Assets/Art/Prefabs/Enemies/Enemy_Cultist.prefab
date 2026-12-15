@@ -202,8 +202,10 @@ MonoBehaviour:
   investigateSeconds: 4
   chaseSpeed: 3.5
   attackRange: 1.6
-  attackWindup: 0.45
+  attackWindup: 0.3
   alwaysKill: 1
+  deathScreenDelay: 0.7
+  freezePlayerOnKill: 1
   hitMadness: 0
   disappearAfterHit: 1
   disappearDelay: 0.8
