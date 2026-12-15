@@ -4477,6 +4477,38 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1090004216}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &396432958
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 396432959}
+  m_Layer: 0
+  m_Name: CaveHoleView
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &396432959
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 396432958}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -409.71075, y: 0, z: -488.3526}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 468474598}
+  m_Father: {fileID: 548599665}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &401556688
 GameObject:
   m_ObjectHideFlags: 0
@@ -5258,6 +5290,60 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1481010966}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &468474597
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 468474598}
+  - component: {fileID: 468474599}
+  m_Layer: 0
+  m_Name: FogArea_CaveHole
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &468474598
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 468474597}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 431, y: 2, z: 492.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1741098777}
+  m_Father: {fileID: 396432959}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &468474599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 468474597}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 255c4d4d9d2166a4394eaba46de03535, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FogArea
+  center: {x: 0, y: 0, z: 0}
+  size: {x: 14, y: 6, z: 11}
+  densityInside: 0.008
+  fadeDistance: 6
+  smoothTime: 0.6
+  lookTarget: {fileID: 1741098777}
+  lookAngle: 20
+  lookFadeAngle: 15
+  viewCamera: {fileID: 0}
 --- !u!1 &469363786
 GameObject:
   m_ObjectHideFlags: 0
@@ -6592,6 +6678,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3155959707671605822, guid: 0b398ab13871d6f4ba9c205916610556, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1449866096}
+    - targetCorrespondingSourceObject: {fileID: 3155959707671605822, guid: 0b398ab13871d6f4ba9c205916610556, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 396432959}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 2344097280304769156, guid: 0b398ab13871d6f4ba9c205916610556, type: 3}
       insertIndex: -1
@@ -20273,6 +20362,37 @@ Transform:
   - {fileID: 720636385}
   m_Father: {fileID: 1520575377}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1741098776
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1741098777}
+  m_Layer: 0
+  m_Name: LookTarget_BridgeEntrance
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1741098777
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1741098776}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 73, y: -0.5, z: 28.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 468474598}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1748456955
 GameObject:
   m_ObjectHideFlags: 0
@@ -23590,6 +23710,9 @@ MonoBehaviour:
   densityInside: 0.0015
   fadeDistance: 25
   smoothTime: 0.4
+  lookTarget: {fileID: 0}
+  lookAngle: 25
+  lookFadeAngle: 20
   viewCamera: {fileID: 0}
 --- !u!4 &2096065535
 Transform:
