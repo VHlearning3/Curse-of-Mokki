@@ -20,12 +20,19 @@ public class GameAudio : MonoBehaviour
     [SerializeField] string defaultMusic = "";
     [SerializeField] string defaultAmbience = "";
 
+    [Header("Music that plays only once")]
+    [Tooltip("These tracks play to their end once and then stop (no loop) until another track has played, e.g. SFX_MUSIntro: plays from the intro until the player goes to sleep or the song ends.")]
+    [SerializeField] string[] playOnceMusic = { "SFX_MUSIntro" };
+
     [Header("Now (read only)")]
     [SerializeField] string playingMusic;
     [SerializeField] string playingAmbience;
     [SerializeField] AudioZone currentZone;
 
     Transform player;
+    string onceTrack;        // play-once track that is playing now
+    float onceEndsAt;        // unscaled time when it has played to its end
+    string onceFinished;     // play-once track that has finished: not started again
     string zoneMusic;
     string zoneAmbience;
     bool applied;
@@ -73,6 +80,7 @@ public class GameAudio : MonoBehaviour
 
         music ??= "";
         ambience ??= "";
+        music = PlayOnce(music);
 
         if (!applied || music != playingMusic)
         {
@@ -87,5 +95,32 @@ public class GameAudio : MonoBehaviour
             else audio.PlayAmbience(ambience);
         }
         applied = true;
+    }
+
+    /// <summary>Play-once tracks: started once, stopped (silence) once they have played to their end.</summary>
+    string PlayOnce(string music)
+    {
+        if (music.Length == 0 || System.Array.IndexOf(playOnceMusic, music) < 0)
+        {
+            if (music.Length > 0) onceFinished = null; // another track played: the play-once track may play again later
+            onceTrack = null;
+            return music;
+        }
+        if (music == onceFinished) return "";
+        if (music != onceTrack)
+        {
+            onceTrack = music;
+            var clip = ClipLookup.Get(music);
+            float length = clip != null ? clip.length / Mathf.Max(0.01f, SoundSettings.Pitch(clip)) : float.PositiveInfinity;
+            onceEndsAt = Time.unscaledTime + length - 1.6f; // stop just before the loop point (AudioManager fades 1.5 s)
+            return music;
+        }
+        if (Time.unscaledTime >= onceEndsAt)
+        {
+            onceFinished = music;
+            onceTrack = null;
+            return "";
+        }
+        return music;
     }
 }

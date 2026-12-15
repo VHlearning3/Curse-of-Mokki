@@ -23,6 +23,8 @@ public class PlayerHand : MonoBehaviour
     [SerializeField] string hasLanternBool = "HasLantern";
     [SerializeField] string takePillsTrigger = "TakePills";
     [SerializeField] string throwStoneTrigger = "ThrowStone";
+    [Tooltip("Animator state of the take-pills animation (for timing the pill sound).")]
+    [SerializeField] string pillsState = "Player_Pills";
     [Tooltip("States where the hand is free. A new action only starts from these (no queued double throws).")]
     [SerializeField] string[] freeStates = { "EmptyHand", "Lantern" };
     [Tooltip("State the hand goes back to after a respawn.")]
@@ -69,6 +71,21 @@ public class PlayerHand : MonoBehaviour
 
     /// <summary>Starts the throw animation. The stone flies when the animation calls ReleaseStone().</summary>
     public void PlayThrow() => Play(throwStoneTrigger);
+
+    /// <summary>Seconds the take-pills animation has played, or -1 when it isn't playing (e.g. still putting the lantern away).</summary>
+    public float PillsSeconds
+    {
+        get
+        {
+            if (animator == null || !animator.isActiveAndEnabled) return -1f;
+            AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+            if (!state.IsName(pillsState)) return -1f;
+            return state.normalizedTime * state.length;
+        }
+    }
+
+    /// <summary>True when the hand has an active Animator (the pill sound waits for the animation).</summary>
+    public bool IsAnimated => animator != null && animator.isActiveAndEnabled;
 
     /// <summary>Starts the take-pills animation.</summary>
     public void PlayPills() => Play(takePillsTrigger);

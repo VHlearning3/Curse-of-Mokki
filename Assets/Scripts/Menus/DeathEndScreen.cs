@@ -18,6 +18,12 @@ public class DeathEndScreen : MonoBehaviour
     [SerializeField] UnityEngine.UI.Button quitButton;
     [SerializeField] CreditsMenu credits;
 
+    [Header("Death / end only")]
+    [Tooltip("Shown only on the death screen, hidden on the end screen (e.g. the \"You Died\" art and the red overlay).")]
+    [SerializeField] GameObject[] deathOnly;
+    [Tooltip("Shown only on the end screen (e.g. the Title text that says The End).")]
+    [SerializeField] GameObject[] endOnly;
+
     [Header("Texts")]
     [SerializeField] string deathTitle = "You died";
     [SerializeField] string endTitle = "The End";
@@ -101,6 +107,8 @@ public class DeathEndScreen : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         if (titleText != null) titleText.text = title;
+        SetAll(deathOnly, mode == Mode.Death);
+        SetAll(endOnly, mode == Mode.End);
         if (content != null) content.SetActive(true);
         if (credits != null && credits.IsOpen) credits.gameObject.SetActive(false);
         if (mainPanel != null) mainPanel.SetActive(true);
@@ -138,6 +146,13 @@ public class DeathEndScreen : MonoBehaviour
     void HandleCreditsClosed()
     {
         if (CurrentMode == Mode.End) QuitToMainMenu();
+    }
+
+    static void SetAll(GameObject[] objects, bool active)
+    {
+        if (objects == null) return;
+        foreach (var o in objects)
+            if (o != null) o.SetActive(active);
     }
 
     void Hide()

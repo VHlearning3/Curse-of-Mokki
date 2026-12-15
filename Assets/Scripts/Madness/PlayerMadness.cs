@@ -139,6 +139,13 @@ public class PlayerMadness : MonoBehaviour
         return false;
     }
 
+    /// <summary>Kills the player at once, whatever the madness (e.g. a cultist's hit). Does nothing if already dead.</summary>
+    public void Kill()
+    {
+        if (IsDead) return;
+        Die();
+    }
+
     /// <summary>Enemy hit with the default amount set in the Inspector.</summary>
     public bool TakeHit() => TakeHit(defaultHitAmount);
 

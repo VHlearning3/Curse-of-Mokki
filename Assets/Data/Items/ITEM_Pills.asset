@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: Pills
   icon: {fileID: 2216418865105919099, guid: db6a30ce010386f42abf1c16ccb3163a, type: 3}
-  menuIcon: {fileID: 3251394315694220852, guid: 64bc2bab78e6f914f969eb876b665e66, type: 3}
+  menuIcon: {fileID: 21300000, guid: 659f285be9b00814c8bdfc3b2ea81475, type: 3}
   stackable: 1
   maxCount: 5
   maxCountLimit: 0

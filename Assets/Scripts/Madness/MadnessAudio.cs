@@ -5,6 +5,7 @@ using UnityEngine;
 /// - Whisper: loops, fades in from Whisper Start % and is loudest at 100 % madness.
 /// - Heartbeat (SFX_HeartBeat): loops from Heartbeat Start % madness (quiet), louder and faster until Heartbeat Full % (loudest and fastest from there on).
 /// Per sound file volume / pitch: Assets/Audio/Resources/SoundSettings.
+/// - During a madness attack (MadnessEpisode) the heartbeat is heard at least at Episode Heartbeat Volume.
 /// Volumes follow the game's SFX volume; paused while a menu is open; silent after death.
 /// Needs PlayerMadness on the same object (or set it).
 /// </summary>
@@ -35,6 +36,15 @@ public class MadnessAudio : MonoBehaviour
     [Tooltip("Playback speed at Heartbeat Start % and at Heartbeat Full % (faster = quicker beats, slightly higher).")]
     [SerializeField] Vector2 heartbeatSpeed = new Vector2(1f, 1.4f);
 
+    [Header("Heartbeat during a madness attack")]
+    [Tooltip("On = while a madness attack plays (MadnessEpisode, e.g. the sanity lost spots in the forest) the heartbeat is heard at least this loud, even at low madness.")]
+    [SerializeField] bool heartbeatDuringEpisode = true;
+    [SerializeField, Range(0f, 1f)] float episodeHeartbeatVolume = 0.8f;
+    [Tooltip("Playback speed of the heartbeat during an attack (if madness alone isn't already faster).")]
+    [SerializeField, Min(0.1f)] float episodeHeartbeatSpeed = 1.25f;
+    [Tooltip("Leave empty to use MadnessEpisode on this object.")]
+    [SerializeField] MadnessEpisode episode;
+
     [Header("Fading")]
     [Tooltip("How fast the volumes follow madness (per second). Lower = smoother.")]
     [SerializeField, Min(0.1f)] float fadeSpeed = 1.5f;
@@ -43,6 +53,13 @@ public class MadnessAudio : MonoBehaviour
     [SerializeField, Range(0f, 1f)] float whisperVolumeNow;
     [SerializeField, Range(0f, 1f)] float heartbeatVolumeNow;
 
+    /// <summary>Heartbeat volume now (0–1, before the game's SFX volume). 0 = no heartbeat.</summary>
+    public float HeartbeatVolume => heartbeatVolumeNow;
+    /// <summary>True while the heartbeat sound is playing (not paused).</summary>
+    public bool HeartbeatPlaying => heartbeatSource != null && heartbeatSource.isPlaying;
+    /// <summary>Playback position in the heartbeat clip (seconds), for syncing a HUD heart to the beats.</summary>
+    public float HeartbeatClipTime => heartbeatSource != null ? heartbeatSource.time : 0f;
+
     AudioSource whisperSource;
     AudioSource heartbeatSource;
     bool paused;
@@ -50,6 +67,7 @@ public class MadnessAudio : MonoBehaviour
     void Awake()
     {
         if (madness == null) madness = GetComponent<PlayerMadness>();
+        if (episode == null) episode = GetComponent<MadnessEpisode>();
         if (whisperClip == null) whisperClip = ClipLookup.Get("SFX_Madness");
         if (heartbeatClip == null) heartbeatClip = ClipLookup.Get("SFX_HeartBeat");
         whisperSource = MakeSource("MadnessWhisper", whisperClip);
@@ -97,6 +115,12 @@ public class MadnessAudio : MonoBehaviour
         float heartT = Ramp(m, heartbeatStartPercent, heartbeatFullPercent);
         bool heartOn = heartbeatEnabled && alive && m >= heartbeatStartPercent;
         float heartTarget = heartOn ? Mathf.Lerp(heartbeatVolume.x, heartbeatVolume.y, heartT) : 0f;
+        float heartSpeed = Mathf.Lerp(heartbeatSpeed.x, heartbeatSpeed.y, heartT);
+        if (heartbeatDuringEpisode && heartbeatEnabled && alive && episode != null && episode.IsPlaying)
+        {
+            heartTarget = Mathf.Max(heartTarget, episodeHeartbeatVolume);
+            heartSpeed = Mathf.Max(heartSpeed, episodeHeartbeatSpeed);
+        }
 
         whisperVolumeNow = Mathf.MoveTowards(whisperVolumeNow, whisperTarget, fadeSpeed * dt);
         heartbeatVolumeNow = Mathf.MoveTowards(heartbeatVolumeNow, heartTarget, fadeSpeed * dt);
@@ -105,7 +129,7 @@ public class MadnessAudio : MonoBehaviour
         Apply(whisperSource, whisperVolumeNow * sfx * SoundSettings.Volume(whisperClip));
         Apply(heartbeatSource, heartbeatVolumeNow * sfx * SoundSettings.Volume(heartbeatClip));
         whisperSource.pitch = SoundSettings.Pitch(whisperClip);
-        heartbeatSource.pitch = Mathf.Lerp(heartbeatSpeed.x, heartbeatSpeed.y, heartT) * SoundSettings.Pitch(heartbeatClip);
+        heartbeatSource.pitch = heartSpeed * SoundSettings.Pitch(heartbeatClip);
     }
 
     /// <summary>0 at start%, 1 at 100 %.</summary>

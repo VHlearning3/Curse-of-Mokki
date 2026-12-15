@@ -34,6 +34,8 @@ public class PillUser : MonoBehaviour
     [SerializeField] PlayerHand hand;
     [Tooltip("Sound played when a pill is taken (in Assets/Audio/Resources). Empty = no sound.")]
     [SerializeField] string sound = "SFX_Pills";
+    [Tooltip("Seconds into the take-pills animation when the sound plays (0.3 = the bottle is up in front of the camera). If the hand first puts the lantern away, the sound waits for that too.")]
+    [SerializeField, Min(0f)] float soundAtAnimSeconds = 0.3f;
     [Tooltip("Sound volume, random between X and Y.")]
     [SerializeField] Vector2 soundVolume = new Vector2(0.85f, 1f);
     [Tooltip("Random pitch change, e.g. 0.08 = ±8 %.")]
@@ -90,9 +92,8 @@ public class PillUser : MonoBehaviour
         float duration = RandomIn(recoverDuration);
         float delay = Mathf.Max(0f, RandomIn(effectDelay));
 
-        if (!string.IsNullOrEmpty(sound))
-            AudioManager.Instance.PlaySFX(sound, RandomIn(soundVolume), soundPitchVariation);
         if (hand != null) hand.PlayPills();
+        if (!string.IsNullOrEmpty(sound)) StartCoroutine(PlaySoundWhenBottleShows());
 
         bool overdose = false;
         if (enableOverdose)
@@ -109,6 +110,17 @@ public class PillUser : MonoBehaviour
         OnPillTaken?.Invoke(amount, duration);
         StartCoroutine(TakeEffectAfter(delay, amount, duration, overdose));
         return true;
+    }
+
+    /// <summary>The pill sound plays when the bottle is up on screen (Sound At Anim Seconds into the animation), not when Q is pressed.</summary>
+    IEnumerator PlaySoundWhenBottleShows()
+    {
+        if (hand != null && hand.IsAnimated)
+        {
+            float giveUp = Time.time + 2.5f; // e.g. the animation was interrupted: play anyway
+            while (Time.time < giveUp && hand.PillsSeconds < soundAtAnimSeconds) yield return null;
+        }
+        AudioManager.Instance.PlaySFX(sound, RandomIn(soundVolume), soundPitchVariation);
     }
 
     IEnumerator TakeEffectAfter(float delay, float amount, float duration, bool overdose)

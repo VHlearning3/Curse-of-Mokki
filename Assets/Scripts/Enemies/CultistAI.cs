@@ -69,7 +69,9 @@ public class CultistAI : MonoBehaviour, IRespawnResettable, INoiseListener
     [SerializeField, Min(0.1f)] float attackRange = 1.6f;
     [Tooltip("Seconds between starting the attack and the hit landing (the player can still run). 0.45 = arms fully out in the attack animation.")]
     [SerializeField, Min(0f)] float attackWindup = 0.45f;
-    [Tooltip("Madness added by a hit. 0 = the PlayerMadness default hit amount.")]
+    [Tooltip("On = the cultist's hit always kills at once (Vili 2026-12-15). Off = a hit adds madness and kills only in the madness danger zone.")]
+    [SerializeField] bool alwaysKill = true;
+    [Tooltip("Madness added by a hit when Always Kill is off. 0 = the PlayerMadness default hit amount.")]
     [SerializeField, Min(0f)] float hitMadness = 0f;
     [Tooltip("GDD: the cultist disappears if its hit doesn't kill.")]
     [SerializeField] bool disappearAfterHit = true;
@@ -309,7 +311,9 @@ public class CultistAI : MonoBehaviour, IRespawnResettable, INoiseListener
 
     void Hit()
     {
-        bool killed = hitMadness > 0f ? madness.TakeHit(hitMadness) : madness.TakeHit();
+        bool killed;
+        if (alwaysKill) { madness.Kill(); killed = true; }
+        else killed = hitMadness > 0f ? madness.TakeHit(hitMadness) : madness.TakeHit();
         OnHitPlayer?.Invoke(killed);
         animHold = attackFinishSeconds; // let the attack animation play out
         if (!killed && disappearAfterHit)

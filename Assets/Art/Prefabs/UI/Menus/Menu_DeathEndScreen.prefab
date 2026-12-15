@@ -439,6 +439,11 @@ MonoBehaviour:
   continueButton: {fileID: 5415579059115044144}
   quitButton: {fileID: 905169932156341801}
   credits: {fileID: 7619188026494945608}
+  deathOnly:
+  - {fileID: 5343913773418855082}
+  - {fileID: 6548990550650573362}
+  endOnly:
+  - {fileID: 6799837081536367385}
   deathTitle: You died
   endTitle: The End
   madness: {fileID: 0}
