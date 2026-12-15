@@ -57,6 +57,10 @@ public class PlayerMadness : MonoBehaviour
     /// <summary>Madness is at 100 (GDD: sneaking doesn't help when fully insane).</summary>
     public bool IsFullyInsane => currentMadness >= MaxMadness;
     public bool IsDead { get; private set; }
+    /// <summary>Seconds the death screen should wait for this death (set by KillByHit). -1 = the screen's own delay.</summary>
+    public float DeathScreenDelay { get; private set; } = -1f;
+    /// <summary>True when the last death was a killing hit (KillByHit): the death screen flashes red first.</summary>
+    public bool DiedFromHit { get; private set; }
     public bool IsDraining => drainSources.Count > 0;
 
     // --- Internal state -----------------------------------------------------
@@ -68,6 +72,7 @@ public class PlayerMadness : MonoBehaviour
     readonly List<TimedRecovery> timedRecoveries = new List<TimedRecovery>();
 
     float timeSinceLastGain;
+    PlayerMovement frozenMovement; // control turned off by KillByHit, turned back on by ResetMadness
     bool wasInDangerZone;
     float lastNotifiedMadness;
 
@@ -143,6 +148,29 @@ public class PlayerMadness : MonoBehaviour
     public void Kill()
     {
         if (IsDead) return;
+        DeathScreenDelay = -1f;
+        DiedFromHit = false;
+        Die();
+    }
+
+    /// <summary>
+    /// Killing hit (cultist): dies at once; the death screen opens after deathScreenDelay seconds with a red flash.
+    /// freezePlayer = no moving or looking until respawn (ResetMadness turns control back on).
+    /// </summary>
+    public void KillByHit(float deathScreenDelay, bool freezePlayer)
+    {
+        if (IsDead) return;
+        DeathScreenDelay = deathScreenDelay;
+        DiedFromHit = true;
+        if (freezePlayer)
+        {
+            var movement = GetComponent<PlayerMovement>();
+            if (movement != null && movement.ControlEnabled)
+            {
+                movement.SetControlEnabled(false);
+                frozenMovement = movement;
+            }
+        }
         Die();
     }
 
@@ -199,6 +227,13 @@ public class PlayerMadness : MonoBehaviour
     public void ResetMadness(float value)
     {
         IsDead = false;
+        DeathScreenDelay = -1f;
+        DiedFromHit = false;
+        if (frozenMovement != null)
+        {
+            frozenMovement.SetControlEnabled(true);
+            frozenMovement = null;
+        }
         drainSources.Clear();
         timedRecoveries.Clear();
         timeSinceLastGain = recoveryDelay;
