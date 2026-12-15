@@ -21,7 +21,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: wolf_mat
-  m_Shader: {fileID: -6465566751694194690, guid: d8e1fb8b513004445ae1fbc2702d7526, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: 4332712445649274eb7766488ab669da, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
