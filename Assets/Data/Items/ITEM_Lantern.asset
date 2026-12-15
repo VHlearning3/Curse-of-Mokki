@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: Lantern
   icon: {fileID: -806351593253516041, guid: 08bf6c7ce8f46ec4399e3353d338d7ff, type: 3}
+  menuIcon: {fileID: 5548755093764797931, guid: 2e59d8f1edb6752419c574592ee7909c, type: 3}
   stackable: 0
   maxCount: 1
+  maxCountLimit: 0
   showInHUD: 1
   alwaysShowWhileCarried: 1

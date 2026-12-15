@@ -10,6 +10,9 @@ public class ItemData : ScriptableObject
     [Tooltip("UI_* sprite shown in the HUD. Empty = the name is shown as text instead.")]
     [SerializeField] Sprite icon;
 
+    [Tooltip("Drawn icon shown in the pause menu's Inventory page (FINAL_UI/inventory_*). Empty = the HUD icon above.")]
+    [SerializeField] Sprite menuIcon;
+
     [Tooltip("Can the player carry more than one (e.g. pills)?")]
     [SerializeField] bool stackable;
 
@@ -27,6 +30,8 @@ public class ItemData : ScriptableObject
 
     public string DisplayName => string.IsNullOrEmpty(displayName) ? name : displayName;
     public Sprite Icon => icon;
+    /// <summary>Icon for the pause menu's Inventory page (falls back to the HUD icon).</summary>
+    public Sprite MenuIcon => menuIcon != null ? menuIcon : icon;
     public bool Stackable => stackable;
     public int MaxCount => stackable ? Mathf.Max(1, maxCount) : 1;
     public bool ShowInHUD => showInHUD;

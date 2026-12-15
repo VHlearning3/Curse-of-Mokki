@@ -14,7 +14,7 @@ OcclusionCullingSettings:
 RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
-  m_Fog: 0
+  m_Fog: 1
   m_FogColor: {r: 0.03137255, g: 0.047058824, b: 0.078431375, a: 0.5019608}
   m_FogMode: 3
   m_FogDensity: 0.06
@@ -9846,7 +9846,7 @@ MonoBehaviour:
   wolf: {fileID: 1879697063}
   player: {fileID: 2006677608}
   tips: {fileID: 386602482}
-  tipText: RUN! Hold Shift and get to the cave!
+  tipText: RUN (Shift)
   lookSeconds: 1
   lookHeight: 0.8
 --- !u!4 &1250639238
@@ -14309,7 +14309,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1716002374634964096, guid: 4754a967dbdea0b47aadb84a82ebf6bb, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1716002374634964096, guid: 4754a967dbdea0b47aadb84a82ebf6bb, type: 3}
       propertyPath: items.Array.size

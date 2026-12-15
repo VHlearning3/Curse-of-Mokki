@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: Key 2
   icon: {fileID: 1905834772665473681, guid: 1e078605d82faca429afb9e2193f57c3, type: 3}
+  menuIcon: {fileID: -3574791145893869807, guid: 6c6e4b23ec48f8c40b96e851f25ad67b, type: 3}
   stackable: 0
   maxCount: 1
   maxCountLimit: 0
