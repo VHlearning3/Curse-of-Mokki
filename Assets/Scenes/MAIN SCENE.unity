@@ -14,7 +14,7 @@ OcclusionCullingSettings:
 RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
-  m_Fog: 0
+  m_Fog: 1
   m_FogColor: {r: 0.03137255, g: 0.047058824, b: 0.078431375, a: 0.5019608}
   m_FogMode: 3
   m_FogDensity: 0.06
@@ -2114,6 +2114,10 @@ PrefabInstance:
       propertyPath: path
       value: 
       objectReference: {fileID: 273466282}
+    - target: {fileID: 3592502712287185312, guid: 9244086b7373e2f41aae8c6ff4e9e05d, type: 3}
+      propertyPath: chaseSpeed
+      value: 5.5
+      objectReference: {fileID: 0}
     - target: {fileID: 7059947954381038060, guid: 9244086b7373e2f41aae8c6ff4e9e05d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 440
@@ -2128,7 +2132,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7059947954381038060, guid: 9244086b7373e2f41aae8c6ff4e9e05d, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.40107352
+      value: -0.9160459
       objectReference: {fileID: 0}
     - target: {fileID: 7059947954381038060, guid: 9244086b7373e2f41aae8c6ff4e9e05d, type: 3}
       propertyPath: m_LocalRotation.x
@@ -2136,7 +2140,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7059947954381038060, guid: 9244086b7373e2f41aae8c6ff4e9e05d, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.9160459
+      value: 0.40107346
       objectReference: {fileID: 0}
     - target: {fileID: 7059947954381038060, guid: 9244086b7373e2f41aae8c6ff4e9e05d, type: 3}
       propertyPath: m_LocalRotation.z
@@ -12234,6 +12238,10 @@ PrefabInstance:
       propertyPath: path
       value: 
       objectReference: {fileID: 1969886608}
+    - target: {fileID: 3592502712287185312, guid: 9244086b7373e2f41aae8c6ff4e9e05d, type: 3}
+      propertyPath: chaseSpeed
+      value: 5.5
+      objectReference: {fileID: 0}
     - target: {fileID: 7059947954381038060, guid: 9244086b7373e2f41aae8c6ff4e9e05d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 520
@@ -19829,6 +19837,10 @@ PrefabInstance:
       propertyPath: path
       value: 
       objectReference: {fileID: 1481010965}
+    - target: {fileID: 3592502712287185312, guid: 9244086b7373e2f41aae8c6ff4e9e05d, type: 3}
+      propertyPath: chaseSpeed
+      value: 5.5
+      objectReference: {fileID: 0}
     - target: {fileID: 7059947954381038060, guid: 9244086b7373e2f41aae8c6ff4e9e05d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 516.8
