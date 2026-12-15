@@ -190,7 +190,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 663991256813881241}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 81a2a6fbe7e25904eb37e8ab48be6363, type: 3}
   m_Name: 
@@ -1001,27 +1001,27 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2504260048634647639, guid: 8d48d72ca00bbe747abb4ad7df158f10, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.0069451034
+      value: 0.0085
       objectReference: {fileID: 0}
     - target: {fileID: 2504260048634647639, guid: 8d48d72ca00bbe747abb4ad7df158f10, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.0069451034
+      value: 0.0085
       objectReference: {fileID: 0}
     - target: {fileID: 2504260048634647639, guid: 8d48d72ca00bbe747abb4ad7df158f10, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.0069451034
+      value: 0.0085
       objectReference: {fileID: 0}
     - target: {fileID: 2504260048634647639, guid: 8d48d72ca00bbe747abb4ad7df158f10, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.009
+      value: 0.0013
       objectReference: {fileID: 0}
     - target: {fileID: 2504260048634647639, guid: 8d48d72ca00bbe747abb4ad7df158f10, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.0087
+      value: -0.0156535
       objectReference: {fileID: 0}
     - target: {fileID: 2504260048634647639, guid: 8d48d72ca00bbe747abb4ad7df158f10, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.0018
+      value: -0.0011
       objectReference: {fileID: 0}
     - target: {fileID: 2504260048634647639, guid: 8d48d72ca00bbe747abb4ad7df158f10, type: 3}
       propertyPath: m_LocalRotation.w
