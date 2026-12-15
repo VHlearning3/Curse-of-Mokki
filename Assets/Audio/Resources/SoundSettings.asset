@@ -104,16 +104,21 @@ MonoBehaviour:
     overrideRandomPitch: 0
     randomPitch: 0.05
   - clip: {fileID: 8300000, guid: a4ae0db60c4cdc34b94b59754574e38e, type: 3}
-    volume: 1
+    volume: 0.5
     pitch: 1
     overrideRandomPitch: 0
     randomPitch: 0.05
-  - clip: {fileID: 8300000, guid: 970c141c31c089444a7b1fbb4387b68e, type: 3}
+  - clip: {fileID: 8300000, guid: cacff37dba91e0f4b96a8c44db676c7e, type: 3}
     volume: 1
     pitch: 1
     overrideRandomPitch: 0
     randomPitch: 0.05
   - clip: {fileID: 8300000, guid: 19f8a50248bcf9b44bc1597036f645bd, type: 3}
+    volume: 1
+    pitch: 1
+    overrideRandomPitch: 0
+    randomPitch: 0.05
+  - clip: {fileID: 8300000, guid: ba9e5d4154b5a7843b14f82c7d019aeb, type: 3}
     volume: 1
     pitch: 1
     overrideRandomPitch: 0
