@@ -157,6 +157,7 @@ public class CultistAI : MonoBehaviour, IRespawnResettable, INoiseListener
     public bool HearNoise(Vector3 position)
     {
         if (!hearsNoises || !isActiveAndEnabled) return false;
+        if (CultistSafeZone.Contains(position)) return false; // never lured into a safe zone (the cave's last room)
         if (state == State.Chase || state == State.Attack || state == State.Gone) return false;
         lastSeen = position;
         state = State.Investigate;
@@ -222,6 +223,10 @@ public class CultistAI : MonoBehaviour, IRespawnResettable, INoiseListener
         }
 
         canSeePlayer = !madness.IsDead && LookForPlayer();
+
+        // CultistSafeZone (the cave's last room): once the player is inside, every chase ends.
+        if ((state == State.Chase || state == State.Attack || state == State.Search) && CultistSafeZone.Contains(player.position))
+            GiveUpChase();
 
         switch (state)
         {
@@ -336,6 +341,20 @@ public class CultistAI : MonoBehaviour, IRespawnResettable, INoiseListener
         state = State.Chase;
     }
 
+    /// <summary>Stops chasing / searching and goes back to the patrol (player reached a CultistSafeZone).</summary>
+    void GiveUpChase()
+    {
+        lostTimer = 0f;
+        searchArrived = false;
+        canSeePlayer = false;
+        if (path != null && path.Count > 0)
+        {
+            pointIndex = path.Closest(transform.position);
+            state = State.Patrol;
+        }
+        else EnterWait(float.PositiveInfinity);
+    }
+
     void EnterWait(float seconds)
     {
         state = State.Wait;
@@ -368,6 +387,7 @@ public class CultistAI : MonoBehaviour, IRespawnResettable, INoiseListener
     bool LookForPlayer()
     {
         if (movement != null && movement.IsHidden) return false;
+        if (CultistSafeZone.Contains(player.position)) return false;
         Vector3 eye = transform.position + Vector3.up * eyeHeight;
         Vector3 toPlayer = playerEye.position - eye;
         float distance = toPlayer.magnitude;
@@ -425,8 +445,11 @@ public class CultistAI : MonoBehaviour, IRespawnResettable, INoiseListener
         Vector3 step = NextStepTowards(target) - transform.position;
         step.y = 0f;
         if (step.sqrMagnitude < 0.0001f) step = to;
+        Vector3 next = transform.position + step.normalized * Mathf.Min(speed * dt, distance);
+        // Never walks into a CultistSafeZone: stops at its edge as if the point was reached.
+        if (CultistSafeZone.Contains(next) && !CultistSafeZone.Contains(transform.position)) return true;
         Face(step, dt);
-        transform.position += step.normalized * Mathf.Min(speed * dt, distance);
+        transform.position = next;
         if (snapToGround) SnapToGround();
         if (string.IsNullOrEmpty(preferredState) || !PlayAnim(preferredState, preferredSpeed)) PlayAnim(walkState, animSpeed);
         return false;
